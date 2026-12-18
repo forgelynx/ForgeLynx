@@ -722,7 +722,7 @@
 
     .ledger-row {
       display: grid;
-      grid-template-columns: minmax(150px, 1.4fr) minmax(90px, 0.9fr) minmax(90px, 0.8fr) auto auto;
+      grid-template-columns: minmax(150px, 1.3fr) minmax(76px, 0.7fr) minmax(120px, 1.2fr) auto auto;
       align-items: center;
       gap: 0.9rem;
       padding: 0.85rem 1.25rem;
@@ -795,6 +795,14 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-tertiary);
+    }
+
+    .ledger-pkg {
+      text-transform: none;
+      letter-spacing: 0.01em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .ledger-verified {
@@ -1080,10 +1088,10 @@
               <span>CashTrack</span>
               <span class="muted">Spendr UI</span>
             </a>
-            <a href="applist/habittracker/index.html" class="hero-callout hero-callout--2">
+            <a href="applist/finny/index.html" class="hero-callout hero-callout--2" data-package="bytes.habit.tracker">
               <span class="lb-cat-dot dot-emerald" aria-hidden="true"></span>
-              <span>HabitTracker</span>
-              <span class="muted">Streaks · Biometric</span>
+              <span>Finny</span>
+              <span class="muted">Mascots · Offline</span>
             </a>
             <a href="applist/shizuku_fps_meter/shizuku_fps_meter.html" class="hero-callout hero-callout--3">
               <span class="lb-cat-dot dot-blue" aria-hidden="true"></span>
@@ -1095,7 +1103,7 @@
           <div class="app-stream-mask">
             <div class="app-stream-track">
               <!-- Set 1: Portfolio Apps -->
-              <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card">
+              <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card" data-package="com.bytes.cashtrack">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/cashtrack/logo.png" alt="CashTrack icon" />
@@ -1107,29 +1115,29 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-orange"></span>Finance</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Room DB · Biometric Vault</span>
+                  <span>com.bytes.cashtrack</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/habittracker/index.html" class="portfolio-mini-card">
+              <a href="applist/finny/index.html" class="portfolio-mini-card" data-package="bytes.habit.tracker">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
-                    <img class="portfolio-mini-icon" src="applist/habittracker/logo.png" alt="HabitTracker icon" />
+                    <img class="portfolio-mini-icon" src="applist/finny/logo.png" alt="Finny icon" />
                     <div>
-                      <div class="portfolio-mini-title">HabitTracker</div>
-                      <div class="portfolio-mini-sub">Streaks · Habit Flow</div>
+                      <div class="portfolio-mini-title">Finny</div>
+                      <div class="portfolio-mini-sub">Mascots · Offline KMP</div>
                     </div>
                   </div>
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-emerald"></span>Habits</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Interactive Widgets</span>
+                  <span>bytes.habit.tracker</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/unreel/unreel.html" class="portfolio-mini-card">
+              <a href="applist/unreel/unreel.html" class="portfolio-mini-card" data-package="app.unreel.android">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/unreel/logo.png" alt="Unreel icon" />
@@ -1141,12 +1149,12 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-purple"></span>Wellbeing</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>SQLDelight · Scroll Shield</span>
+                  <span>app.unreel.android</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/game_turbo/game_turbo.html" class="portfolio-mini-card">
+              <a href="applist/game_turbo/game_turbo.html" class="portfolio-mini-card" data-package="com.turbo.boost">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/game_turbo/game_turbo_logo.png" alt="Game Turbo icon" />
@@ -1158,12 +1166,12 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-rose"></span>Gaming</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Android Performance</span>
+                  <span>com.turbo.boost</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/photo_widget/photo_widget.html" class="portfolio-mini-card">
+              <a href="applist/photo_widget/photo_widget.html" class="portfolio-mini-card" data-package="com.photo.widget">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/photo_widget/photo_widget_logo.png" alt="Living Gallery icon" />
@@ -1175,13 +1183,13 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-amber"></span>Widgets</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Dynamic Photo Frames</span>
+                  <span>com.photo.widget</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
               <!-- Set 2: Seamless Loop -->
-              <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+              <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1" data-package="com.bytes.cashtrack">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/cashtrack/logo.png" alt="" />
@@ -1193,29 +1201,29 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-orange"></span>Finance</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Room DB · Biometric Vault</span>
+                  <span>com.bytes.cashtrack</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/habittracker/index.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+              <a href="applist/finny/index.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1" data-package="bytes.habit.tracker">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
-                    <img class="portfolio-mini-icon" src="applist/habittracker/logo.png" alt="" />
+                    <img class="portfolio-mini-icon" src="applist/finny/logo.png" alt="" />
                     <div>
-                      <div class="portfolio-mini-title">HabitTracker</div>
-                      <div class="portfolio-mini-sub">Streaks · Habit Flow</div>
+                      <div class="portfolio-mini-title">Finny</div>
+                      <div class="portfolio-mini-sub">Mascots · Offline KMP</div>
                     </div>
                   </div>
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-emerald"></span>Habits</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Interactive Widgets</span>
+                  <span>bytes.habit.tracker</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/unreel/unreel.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+              <a href="applist/unreel/unreel.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1" data-package="app.unreel.android">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/unreel/logo.png" alt="" />
@@ -1227,12 +1235,12 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-purple"></span>Wellbeing</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>SQLDelight · Scroll Shield</span>
+                  <span>app.unreel.android</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/game_turbo/game_turbo.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+              <a href="applist/game_turbo/game_turbo.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1" data-package="com.turbo.boost">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/game_turbo/game_turbo_logo.png" alt="" />
@@ -1244,12 +1252,12 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-rose"></span>Gaming</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Android Performance</span>
+                  <span>com.turbo.boost</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
 
-              <a href="applist/photo_widget/photo_widget.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+              <a href="applist/photo_widget/photo_widget.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1" data-package="com.photo.widget">
                 <div class="portfolio-mini-top">
                   <div class="portfolio-mini-brand">
                     <img class="portfolio-mini-icon" src="applist/photo_widget/photo_widget_logo.png" alt="" />
@@ -1261,7 +1269,7 @@
                   <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-amber"></span>Widgets</span>
                 </div>
                 <div class="portfolio-mini-meta">
-                  <span>Dynamic Photo Frames</span>
+                  <span>com.photo.widget</span>
                   <span class="status">OPEN ↗</span>
                 </div>
               </a>
@@ -1358,7 +1366,7 @@
             </div>
           </a>
 
-          <a href="applist/speedometer/speedometer.html" class="portfolio-mini-card">
+          <a href="applist/speedometer/speedometer.html" class="portfolio-mini-card" data-package="com.gps.velocity">
             <div class="portfolio-mini-top">
               <div class="portfolio-mini-brand">
                 <img class="portfolio-mini-icon" src="applist/speedometer/gps_speedometer_app_logo.png" alt="GPS Speedometer icon" />
@@ -1370,12 +1378,12 @@
               <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-blue"></span>Utilities</span>
             </div>
             <div class="portfolio-mini-meta">
-              <span>Live Sensor Telemetry</span>
+              <span>com.gps.velocity</span>
               <span class="status">OPEN ↗</span>
             </div>
           </a>
 
-          <a href="applist/expense_tracker/expense_tracker.html" class="portfolio-mini-card">
+          <a href="applist/expense_tracker/expense_tracker.html" class="portfolio-mini-card" data-package="com.ai.expenses">
             <div class="portfolio-mini-top">
               <div class="portfolio-mini-brand">
                 <img class="portfolio-mini-icon" src="applist/expense_tracker/expense_tracker_app_logo.png" alt="Expense Tracker icon" />
@@ -1387,7 +1395,7 @@
               <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-orange"></span>Finance</span>
             </div>
             <div class="portfolio-mini-meta">
-              <span>SQLite · CSV Export</span>
+              <span>com.ai.expenses</span>
               <span class="status">OPEN ↗</span>
             </div>
           </a>
@@ -1407,39 +1415,39 @@
       <div class="inspector-grid lb-reveal">
         <div class="scanner-stage">
           <div class="scanner-app-column">
-            <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card">
+            <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card" data-package="com.bytes.cashtrack">
               <div class="portfolio-mini-top">
                 <div class="portfolio-mini-brand">
                   <img class="portfolio-mini-icon" src="applist/cashtrack/logo.png" alt="CashTrack icon" />
                   <div>
                     <div class="portfolio-mini-title">CashTrack</div>
-                    <div class="portfolio-mini-sub">Encrypted Room DB</div>
+                    <div class="portfolio-mini-sub">com.bytes.cashtrack</div>
                   </div>
                 </div>
                 <span class="portfolio-mini-badge">v3.4</span>
               </div>
             </a>
 
-            <a href="applist/unreel/unreel.html" class="portfolio-mini-card">
+            <a href="applist/unreel/unreel.html" class="portfolio-mini-card" data-package="app.unreel.android">
               <div class="portfolio-mini-top">
                 <div class="portfolio-mini-brand">
                   <img class="portfolio-mini-icon" src="applist/unreel/logo.png" alt="Unreel icon" />
                   <div>
                     <div class="portfolio-mini-title">Unreel</div>
-                    <div class="portfolio-mini-sub">SQLDelight · KMP</div>
+                    <div class="portfolio-mini-sub">app.unreel.android</div>
                   </div>
                 </div>
                 <span class="portfolio-mini-badge">KMP</span>
               </div>
             </a>
 
-            <a href="applist/habittracker/index.html" class="portfolio-mini-card">
+            <a href="applist/habittracker/index.html" class="portfolio-mini-card" data-package="com.bytes.habittracker">
               <div class="portfolio-mini-top">
                 <div class="portfolio-mini-brand">
-                  <img class="portfolio-mini-icon" src="applist/habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow icon" />
+                  <img class="portfolio-mini-icon" src="applist/habittracker/logo.png" alt="Habit Flow icon" />
                   <div>
                     <div class="portfolio-mini-title">Habit Flow</div>
-                    <div class="portfolio-mini-sub">Biometric · Optional Sync</div>
+                    <div class="portfolio-mini-sub">com.bytes.habittracker</div>
                   </div>
                 </div>
                 <span class="portfolio-mini-badge">Compose</span>
@@ -1578,74 +1586,74 @@
           </div>
 
           <div class="ledger-rows" id="ledgerRows">
-            <a href="applist/cashtrack/cashtrack.html" class="ledger-row" data-cat="finance">
+            <a href="applist/cashtrack/cashtrack.html" class="ledger-row" data-cat="finance" data-package="com.bytes.cashtrack">
               <span class="ledger-app-cell">
                 <span class="lb-cat-dot dot-orange" aria-hidden="true"></span>
                 <img class="ledger-app-icon" src="applist/cashtrack/logo.png" alt="" />
                 <span class="ledger-app-name">CashTrack</span>
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Finance</span>
-              <span class="ledger-meta ledger-col-hide-sm">Spendr UI</span>
+              <span class="ledger-meta ledger-pkg ledger-col-hide-sm">com.bytes.cashtrack</span>
               <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
-            <a href="applist/habittracker/index.html" class="ledger-row" data-cat="habits">
+            <a href="applist/finny/index.html" class="ledger-row" data-cat="habits" data-package="bytes.habit.tracker">
               <span class="ledger-app-cell">
                 <span class="lb-cat-dot dot-emerald" aria-hidden="true"></span>
-                <img class="ledger-app-icon" src="applist/habittracker/logo.png" alt="" />
-                <span class="ledger-app-name">HabitTracker</span>
+                <img class="ledger-app-icon" src="applist/finny/logo.png" alt="" />
+                <span class="ledger-app-name">Finny</span>
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Habits</span>
-              <span class="ledger-meta ledger-col-hide-sm">Streaks</span>
+              <span class="ledger-meta ledger-pkg ledger-col-hide-sm">bytes.habit.tracker</span>
               <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
-            <a href="applist/unreel/unreel.html" class="ledger-row" data-cat="habits">
+            <a href="applist/unreel/unreel.html" class="ledger-row" data-cat="habits" data-package="app.unreel.android">
               <span class="ledger-app-cell">
                 <span class="lb-cat-dot dot-purple" aria-hidden="true"></span>
                 <img class="ledger-app-icon" src="applist/unreel/logo.png" alt="" />
                 <span class="ledger-app-name">Unreel</span>
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Wellbeing</span>
-              <span class="ledger-meta ledger-col-hide-sm">Clean KMP</span>
+              <span class="ledger-meta ledger-pkg ledger-col-hide-sm">app.unreel.android</span>
               <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
-            <a href="applist/game_turbo/game_turbo.html" class="ledger-row" data-cat="gaming">
+            <a href="applist/game_turbo/game_turbo.html" class="ledger-row" data-cat="gaming" data-package="com.turbo.boost">
               <span class="ledger-app-cell">
                 <span class="lb-cat-dot dot-rose" aria-hidden="true"></span>
                 <img class="ledger-app-icon" src="applist/game_turbo/game_turbo_logo.png" alt="" />
                 <span class="ledger-app-name">Game Turbo</span>
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Gaming</span>
-              <span class="ledger-meta ledger-col-hide-sm">Optimizer</span>
+              <span class="ledger-meta ledger-pkg ledger-col-hide-sm">com.turbo.boost</span>
               <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
-            <a href="applist/photo_widget/photo_widget.html" class="ledger-row" data-cat="widgets">
+            <a href="applist/photo_widget/photo_widget.html" class="ledger-row" data-cat="widgets" data-package="com.photo.widget">
               <span class="ledger-app-cell">
                 <span class="lb-cat-dot dot-amber" aria-hidden="true"></span>
                 <img class="ledger-app-icon" src="applist/photo_widget/photo_widget_logo.png" alt="" />
                 <span class="ledger-app-name">Living Gallery</span>
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Widgets</span>
-              <span class="ledger-meta ledger-col-hide-sm">Material You</span>
+              <span class="ledger-meta ledger-pkg ledger-col-hide-sm">com.photo.widget</span>
               <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
-            <a href="applist/shizuku_fps_meter/shizuku_fps_meter.html" class="ledger-row" data-cat="gaming">
+            <a href="applist/shizuku_fps_meter/shizuku_fps_meter.html" class="ledger-row" data-cat="gaming" data-package="com.bytes.fpsmeter">
               <span class="ledger-app-cell">
                 <span class="lb-cat-dot dot-blue" aria-hidden="true"></span>
                 <img class="ledger-app-icon" src="applist/shizuku_fps_meter/shizuku_fps_meter_app_logo.png" alt="" />
                 <span class="ledger-app-name">Shizuku FPS</span>
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Gaming</span>
-              <span class="ledger-meta ledger-col-hide-sm">Telemetry</span>
+              <span class="ledger-meta ledger-pkg ledger-col-hide-sm">com.bytes.fpsmeter</span>
               <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
@@ -1662,14 +1670,14 @@
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
-            <a href="applist/speedometer/speedometer.html" class="ledger-row" data-cat="gaming">
+            <a href="applist/speedometer/speedometer.html" class="ledger-row" data-cat="gaming" data-package="com.gps.velocity">
               <span class="ledger-app-cell">
                 <span class="lb-cat-dot dot-blue" aria-hidden="true"></span>
                 <img class="ledger-app-icon" src="applist/speedometer/gps_speedometer_app_logo.png" alt="" />
                 <span class="ledger-app-name">GPS Speedometer</span>
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Utilities</span>
-              <span class="ledger-meta ledger-col-hide-sm">Sensors</span>
+              <span class="ledger-meta ledger-pkg ledger-col-hide-sm">com.gps.velocity</span>
               <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
@@ -1770,7 +1778,7 @@
       <div class="closing-grid lb-reveal">
         <!-- Portfolio App Bento Preview (replaces roller ribbon) -->
         <div class="closing-bento" aria-label="More portfolio applications">
-          <a href="applist/shizuku_booster/shizuku_booster.html" class="portfolio-mini-card">
+          <a href="applist/shizuku_booster/shizuku_booster.html" class="portfolio-mini-card" data-package="bytes.shizuku.gamebooster">
             <div class="portfolio-mini-top">
               <div class="portfolio-mini-brand">
                 <img class="portfolio-mini-icon" src="applist/shizuku_booster/shizuku_game_booster_app_logo.png" alt="Shizuku Game Booster icon" />
@@ -1781,12 +1789,12 @@
               </div>
             </div>
             <div class="portfolio-mini-meta">
-              <span>Shizuku API</span>
+              <span>bytes.shizuku.gamebooster</span>
               <span class="status">OPEN ↗</span>
             </div>
           </a>
 
-          <a href="applist/fps_meter/fps_meter.html" class="portfolio-mini-card">
+          <a href="applist/fps_meter/fps_meter.html" class="portfolio-mini-card" data-package="com.forge.fpsmeter">
             <div class="portfolio-mini-top">
               <div class="portfolio-mini-brand">
                 <img class="portfolio-mini-icon" src="applist/fps_meter/fps_meter_app_logo.png" alt="FPS Meter icon" />
@@ -1797,12 +1805,12 @@
               </div>
             </div>
             <div class="portfolio-mini-meta">
-              <span>Live Telemetry</span>
+              <span>com.forge.fpsmeter</span>
               <span class="status">OPEN ↗</span>
             </div>
           </a>
 
-          <a href="applist/countdownwid/countdownwidget.html" class="portfolio-mini-card">
+          <a href="applist/countdownwid/countdownwidget.html" class="portfolio-mini-card" data-package="com.forge.countdownwidget">
             <div class="portfolio-mini-top">
               <div class="portfolio-mini-brand">
                 <img class="portfolio-mini-icon" src="applist/countdownwid/countdown_app_logo.png" alt="Countdown Widget icon" />
@@ -1813,15 +1821,15 @@
               </div>
             </div>
             <div class="portfolio-mini-meta">
-              <span>Home Screen</span>
+              <span>com.forge.countdownwidget</span>
               <span class="status">OPEN ↗</span>
             </div>
           </a>
 
-          <a href="applist/habittracker/index.html" class="portfolio-mini-card">
+          <a href="applist/habittracker/index.html" class="portfolio-mini-card" data-package="com.bytes.habittracker">
             <div class="portfolio-mini-top">
               <div class="portfolio-mini-brand">
-                <img class="portfolio-mini-icon" src="applist/habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow icon" />
+                <img class="portfolio-mini-icon" src="applist/habittracker/logo.png" alt="Habit Flow icon" />
                 <div>
                   <div class="portfolio-mini-title">Habit Flow</div>
                   <div class="portfolio-mini-sub">Optional Cloud Sync</div>
@@ -1829,7 +1837,7 @@
               </div>
             </div>
             <div class="portfolio-mini-meta">
-              <span>Biometric Lock</span>
+              <span>com.bytes.habittracker</span>
               <span class="status">OPEN ↗</span>
             </div>
           </a>

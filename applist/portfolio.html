@@ -242,7 +242,7 @@
   <div id="mobile-nav" class="mobile-nav-popover" popover="auto">
     <ul class="mobile-nav-list">
       <li><a href="../index.html">Overview <span class="lb-mono">00</span></a></li>
-      <li><a href="apps.html">App Catalog <span class="lb-mono">12</span></a></li>
+      <li><a href="apps.html">App Catalog <span class="lb-mono">13</span></a></li>
       <li><a href="portfolio.html" aria-current="page">Technical Portfolio <span class="lb-mono">DOC</span></a></li>
       <li><a href="../about.html">About &amp; Contact <span class="lb-mono">MS</span></a></li>
     </ul>
@@ -265,7 +265,7 @@
 
     <div class="portfolio-list">
       <!-- CashTrack -->
-      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal is-visible">
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal is-visible" data-package="com.bytes.cashtrack">
         <div class="dossier-icon">
           <img src="cashtrack/logo.png" alt="CashTrack icon" />
         </div>
@@ -273,6 +273,7 @@
           <div class="dossier-head">
             <h2 class="dossier-title">CashTrack</h2>
             <span class="lb-stat-pill"><span class="lb-cat-dot dot-orange" aria-hidden="true"></span>Design System: Spendr</span>
+            <span class="lb-stat-pill lb-mono">com.bytes.cashtrack</span>
           </div>
           <p class="dossier-summary">
             AI-driven financial oversight leveraging the Spendr Design Framework. High-precision transaction tracking with automated SMS synchronization and Gemini Pro integration.
@@ -311,7 +312,7 @@
       </section>
 
       <!-- Unreel -->
-      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal">
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal" data-package="app.unreel.android">
         <div class="dossier-icon">
           <img src="unreel/logo.png" alt="Unreel icon" />
         </div>
@@ -319,6 +320,7 @@
           <div class="dossier-head">
             <h2 class="dossier-title">Unreel</h2>
             <span class="lb-stat-pill"><span class="lb-cat-dot dot-purple" aria-hidden="true"></span>Architecture: Clean KMP</span>
+            <span class="lb-stat-pill lb-mono">app.unreel.android</span>
           </div>
           <p class="dossier-summary">
             High-performance cross-platform application (Kotlin Multiplatform + Compose / SwiftUI) that tracks, counts, and limits short-video scrolling with 100% on-device privacy.
@@ -358,8 +360,53 @@
         </div>
       </section>
 
+      <!-- Finny -->
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal" data-package="bytes.habit.tracker">
+        <div class="dossier-icon">
+          <img src="finny/logo.png" alt="Finny icon" />
+        </div>
+        <div>
+          <div class="dossier-head">
+            <h2 class="dossier-title">Finny</h2>
+            <span class="lb-stat-pill"><span class="lb-cat-dot dot-blue" aria-hidden="true"></span>Architecture: Compose Multiplatform</span>
+            <span class="lb-stat-pill lb-mono">bytes.habit.tracker</span>
+          </div>
+          <p class="dossier-summary">
+            Companion-driven cross-platform habit tracker (Kotlin Multiplatform + Compose Multiplatform for Android &amp; iOS) with binary and measured goals, unlockable streak mascots, and strictly offline on-device storage.
+          </p>
+
+          <div class="dossier-spec-grid">
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">01 / Core Features</span>
+              <ul class="dossier-feature-list">
+                <li>Binary &amp; Measured Habits, Calendar &amp; 4-Week Stats</li>
+                <li>6 Unlockable Mascots &amp; Dynamic Launcher Icons</li>
+                <li>Glance Widgets (Today, Heatmap, Buddy) &amp; iOS WidgetKit</li>
+              </ul>
+            </div>
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">02 / Data Compliance</span>
+              <p class="dossier-compliance-text">
+                100% offline Room + bundled SQLite storage. Explicitly removes <code>INTERNET</code> permission (<code>tools:node="remove"</code>), sets <code>allowBackup="false"</code>, and supports local JSON backup &amp; export.
+              </p>
+            </div>
+          </div>
+
+          <div class="permission-row">
+            <span class="permission-label">Permissions:</span>
+            <span class="permission-pill">POST_NOTIFICATIONS</span>
+            <span class="permission-pill">VIBRATE</span>
+          </div>
+
+          <a href="finny/index.html" class="btn-secondary-dark btn-compact">
+            <span>View Finny page</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
       <!-- Living Gallery -->
-      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal">
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal" data-package="com.photo.widget">
         <div class="dossier-icon">
           <img src="photo_widget/photo_widget_logo.png" alt="Living Gallery icon" />
         </div>
@@ -367,6 +414,7 @@
           <div class="dossier-head">
             <h2 class="dossier-title">Living Gallery</h2>
             <span class="lb-stat-pill"><span class="lb-cat-dot dot-amber" aria-hidden="true"></span>Material You Widgets</span>
+            <span class="lb-stat-pill lb-mono">com.photo.widget</span>
           </div>
           <p class="dossier-summary">
             Dynamic photo widgets that transform your device into a cinematic digital canvas. Supports Material You and custom geometric shapes.
@@ -403,14 +451,15 @@
       </section>
 
       <!-- Habit Flow -->
-      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal">
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal" data-package="com.bytes.habittracker">
         <div class="dossier-icon">
-          <img src="habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow icon" />
+          <img src="habittracker/logo.png" alt="Habit Flow icon" />
         </div>
         <div>
           <div class="dossier-head">
             <h2 class="dossier-title">Habit Flow</h2>
             <span class="lb-stat-pill"><span class="lb-cat-dot dot-emerald" aria-hidden="true"></span>Zero-Knowledge Tracking</span>
+            <span class="lb-stat-pill lb-mono">com.bytes.habittracker</span>
           </div>
           <p class="dossier-summary">
             Build life-changing habits with zero-knowledge tracking and biometric-first authentication.
