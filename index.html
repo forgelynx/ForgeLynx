@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lean Bytes | Precision Android &amp; KMP Utilities</title>
-  <meta name="description" content="Lean Bytes is an independent software studio crafting lightweight, privacy-first Android utilities, widgets, and productivity apps." />
+  <meta name="description" content="Lean Bytes is an independent software studio crafting lightweight, privacy-conscious Android utilities, widgets, and productivity apps." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/theme.css" />
   <style>
     /* ======================================================================
-       Landing Page Scrollytelling & Tactile Visual Components
+       Landing Page Scrollytelling & Portfolio Showcase Components
        ====================================================================== */
     .hero-section {
       padding-block: clamp(7.5rem, 11vw, 9.5rem) 4rem;
@@ -31,9 +31,24 @@
     }
 
     @media (max-width: 960px) {
+      .hero-section {
+        padding-block: 5.75rem 3rem;
+        min-height: auto;
+        gap: 2.25rem;
+      }
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 2.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-actions > a {
+        width: 100%;
       }
     }
 
@@ -45,170 +60,165 @@
       margin-block-start: 2rem;
     }
 
-    /* Tactile Roller + App Spec Ribbon Stage */
-    .roller-stage {
+    /* Portfolio App Stream Stage (replaces paper rolls) */
+    .portfolio-stage {
       position: relative;
-      height: 450px;
+      height: 460px;
       display: flex;
       align-items: center;
       justify-content: center;
       perspective: 1100px;
-      user-select: none;
+    }
+
+    .hero-callout-row {
+      display: contents;
     }
 
     @media (max-width: 640px) {
-      .roller-stage {
-        height: 360px;
+      .portfolio-stage {
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+        perspective: none;
+      }
+      .app-stream-mask {
+        width: 100%;
+        height: 310px;
+        transform: none;
+      }
+      .hero-callout {
+        position: static;
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .hero-callout-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        order: 2;
       }
     }
 
-    .ribbon-mask {
+    .app-stream-mask {
       position: relative;
-      width: 245px;
+      width: 310px;
       height: 440px;
       overflow: hidden;
-      border-radius: 10px;
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
-      transform: rotateY(-8deg) rotateX(4deg);
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.85);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      transform: rotateY(-6deg) rotateX(3deg);
     }
 
-    .ribbon-stream {
+    .app-stream-track {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      animation: lb-ribbon-scroll 26s linear infinite;
+      gap: 0.75rem;
+      animation: lb-app-stream 28s linear infinite;
       will-change: transform;
     }
 
-    .roller-stage:hover .ribbon-stream {
+    .portfolio-stage:hover .app-stream-track,
+    .portfolio-stage:focus-within .app-stream-track {
       animation-play-state: paused;
     }
 
-    @keyframes lb-ribbon-scroll {
+    @keyframes lb-app-stream {
       0% { transform: translateY(0); }
       100% { transform: translateY(-50%); }
     }
 
-    .spec-slip {
-      background: #f3f5f7;
-      color: #111417;
-      padding: 0.9rem 1rem;
-      border-bottom: 1px dashed #c8cfd6;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      line-height: 1.45;
+    .portfolio-mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      background: rgba(16, 19, 22, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .spec-slip-head {
+    .portfolio-mini-card:hover {
+      border-color: rgba(44, 230, 142, 0.45);
+      background: rgba(22, 27, 32, 0.98);
+      transform: translateX(3px);
+    }
+
+    .portfolio-mini-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
+      gap: 0.75rem;
     }
 
-    .spec-slip-title {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: -0.01em;
-      color: #0b0d0f;
+    .portfolio-mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .portfolio-mini-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-inset);
+      flex-shrink: 0;
+    }
+
+    .portfolio-mini-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .portfolio-mini-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--text-tertiary);
     }
 
-    .spec-slip-badge {
+    .portfolio-mini-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.12rem 0.42rem;
+      gap: 0.35rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 99px;
-      border: 1px solid #d5dbe1;
-      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
       font-size: 0.58rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #3e4650;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
+      color: var(--text-secondary);
+      flex-shrink: 0;
     }
 
-    .spec-slip-row {
+    .portfolio-mini-meta {
       display: flex;
-      justify-content: space-between;
-      color: #515a66;
-      font-size: 0.65rem;
-    }
-
-    .spec-slip-total {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 0.45rem;
-      padding-top: 0.35rem;
-      border-top: 1px solid #d5dbe1;
-      font-weight: 600;
-      color: #0b0d0f;
+      justify-content: space-between;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-secondary);
     }
 
-    .spec-slip-status {
-      margin-top: 0.25rem;
-      font-size: 0.6rem;
-      font-weight: 600;
-      color: #0d8a51;
-      letter-spacing: 0.06em;
-    }
-
-    .spec-barcode {
-      margin-top: 0.45rem;
-      height: 14px;
-      background: repeating-linear-gradient(
-        to right,
-        #111417 0 2px,
-        transparent 2px 4px,
-        #111417 4px 5px,
-        transparent 5px 8px,
-        #111417 8px 11px,
-        transparent 11px 13px
-      );
-      opacity: 0.85;
-    }
-
-    /* Tactile 3D-shaded Cylinders */
-    .roller-cylinder {
-      position: absolute;
-      width: 150px;
-      height: 54px;
-      border-radius: 999px;
-      pointer-events: none;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.75);
-    }
-
-    .roller-cylinder--steel {
-      top: 145px;
-      left: calc(50% - 175px);
-      background: linear-gradient(180deg, #e2e6ea 0%, #98a0aa 42%, #3a3f47 82%, #1d2024 100%);
-      transform: rotate(-11deg);
-    }
-
-    .roller-cylinder--emerald {
-      bottom: 92px;
-      right: calc(50% - 178px);
-      background: linear-gradient(180deg, #62f4af 0%, #24c67a 48%, #0f683f 88%, #073822 100%);
-      transform: rotate(-11deg);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 32px rgba(44, 230, 142, 0.22);
-    }
-
-    .roller-cylinder::after {
-      content: "";
-      position: absolute;
-      right: -2px;
-      top: 4px;
-      width: 34px;
-      height: 46px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 40%, #272b30, #090b0d 70%);
-      border: 2px solid rgba(255, 255, 255, 0.14);
+    .portfolio-mini-meta span.status {
+      color: var(--accent-emerald);
     }
 
     /* Floating Callout Tags */
@@ -242,14 +252,33 @@
       color: var(--text-muted-display);
     }
 
-    .hero-callout--1 { top: 68px; right: 0; }
-    .hero-callout--2 { top: 215px; left: -10px; }
-    .hero-callout--3 { bottom: 48px; left: 10px; }
+    .hero-callout--1 { top: 54px; right: -6px; }
+    .hero-callout--2 { top: 210px; left: -14px; }
+    .hero-callout--3 { bottom: 42px; right: 4px; }
 
     @media (max-width: 640px) {
-      .hero-callout--1 { top: 18px; right: 0; }
-      .hero-callout--2 { top: 160px; left: 0; }
-      .hero-callout--3 { bottom: 16px; left: 0; }
+      .hero-callout--1,
+      .hero-callout--2,
+      .hero-callout--3 {
+        position: static;
+      }
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .kpi-value {
+        font-size: 1.4rem;
+      }
+      .kpi-label {
+        font-size: 0.62rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     /* Hero Bottom Telemetry Strip */
@@ -357,13 +386,13 @@
       position: relative;
     }
 
-    /* Section 01: Asymmetric Craft + Tilted App Ribbon */
+    /* Section 01: Asymmetric Craft + Staggered Portfolio App Stack */
     .craft-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
       gap: 2.5rem;
-      min-height: 480px;
+      min-height: 440px;
     }
 
     @media (max-width: 960px) {
@@ -373,22 +402,32 @@
       }
     }
 
-    .craft-diagonal-stream {
-      position: relative;
-      height: 440px;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
-    }
-
-    .craft-diagonal-inner {
-      width: 265px;
-      transform: rotate(15deg);
+    .craft-app-stack {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 0.85rem;
+      transform: rotate(3deg);
+      max-width: 340px;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .craft-app-stack .portfolio-mini-card:nth-child(2) {
+      transform: translateX(18px);
+    }
+
+    .craft-app-stack .portfolio-mini-card:nth-child(2):hover {
+      transform: translateX(22px);
+    }
+
+    @media (max-width: 960px) {
+      .craft-app-stack {
+        transform: none;
+        max-width: none;
+      }
+      .craft-app-stack .portfolio-mini-card:nth-child(2) {
+        transform: none;
+      }
     }
 
     .craft-out-heading {
@@ -401,12 +440,9 @@
         align-self: start;
         text-align: left;
       }
-      .craft-diagonal-stream {
-        height: 340px;
-      }
     }
 
-    /* Section 02: Scanner + Tabbed Inspector */
+    /* Section 02: Scanner + Portfolio App Feed */
     .inspector-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -423,24 +459,27 @@
 
     .scanner-stage {
       position: relative;
-      height: 460px;
+      height: 440px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
     }
 
-    .scanner-ribbon {
-      width: 225px;
-      transform: rotate(-3deg);
+    .scanner-app-column {
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transform: rotate(-2deg);
     }
 
     .scanner-bar {
       position: absolute;
-      width: 300px;
-      height: 54px;
+      width: 320px;
+      height: 52px;
       border-radius: 12px;
       background: linear-gradient(180deg, #1b1f24 0%, #0b0d0f 65%, #050608 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -450,6 +489,7 @@
       justify-content: center;
       padding: 0 1.1rem;
       z-index: 4;
+      pointer-events: none;
     }
 
     .scanner-slit {
@@ -475,6 +515,34 @@
 
     .scanner-leds span:first-child {
       background: rgba(255, 255, 255, 0.55);
+    }
+
+    @media (max-width: 640px) {
+      .story-section {
+        padding-block: 3.5rem;
+      }
+      .scanner-stage {
+        height: auto;
+        flex-direction: column;
+        gap: 0.85rem;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+      .scanner-app-column {
+        width: 100%;
+        transform: none;
+      }
+      .scanner-bar {
+        position: static;
+        width: 100%;
+        height: 40px;
+        order: -1;
+      }
+      .inspector-body {
+        padding: 1rem;
+        font-size: 0.74rem;
+        min-height: 210px;
+      }
     }
 
     /* Code / Spec Inspector Panel */
@@ -674,10 +742,25 @@
 
     @media (max-width: 640px) {
       .ledger-row {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 0.65rem;
+        padding: 0.8rem 1rem;
       }
       .ledger-col-hide-sm {
         display: none;
+      }
+      .ledger-card-head,
+      .ledger-card-foot {
+        padding: 0.85rem 1rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .ledger-verified {
+        display: none;
+      }
+      .ledger-row {
+        grid-template-columns: minmax(0, 1fr) auto;
       }
     }
 
@@ -854,13 +937,17 @@
     @media (max-width: 640px) {
       .hub-diagram {
         height: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        padding-block: 1rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        padding-block: 0.5rem;
       }
       .hub-svg {
         display: none;
+      }
+      .hub-device {
+        grid-column: 1 / -1;
+        width: 100%;
       }
       .hub-node {
         position: static;
@@ -868,16 +955,34 @@
       }
     }
 
-    /* Section 05: Closing Split CTA */
+    @media (max-width: 400px) {
+      .hub-diagram {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Section 05: Closing Split + Portfolio Bento */
     .closing-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
       align-items: center;
       gap: 3.5rem;
     }
 
     @media (max-width: 900px) {
       .closing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .closing-bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .closing-bento {
         grid-template-columns: 1fr;
       }
     }
@@ -954,7 +1059,7 @@
             <span class="lb-muted-line">precision Android apps.</span>
           </h1>
           <p class="lb-lead" style="margin-top: 1.5rem;">
-            Lean Bytes crafts single-purpose tools, widgets, and system utilities that run locally, respect your battery, and open in milliseconds. No bloat, no trackers.
+            Lean Bytes crafts single-purpose tools, widgets, and system utilities that respect your battery, protect your privacy, and open in milliseconds.
           </p>
           <div class="hero-actions">
             <a class="btn-primary-light" href="applist/apps.html">
@@ -967,144 +1072,201 @@
           </div>
         </div>
 
-        <!-- Tactile Roller + App Spec Ribbon -->
-        <div class="roller-stage lb-reveal is-visible" aria-label="Live application spec stream">
-          <a href="applist/cashtrack/cashtrack.html" class="hero-callout hero-callout--1">
-            <span class="lb-cat-dot dot-orange" aria-hidden="true"></span>
-            <span>CashTrack</span>
-            <span class="muted">Room DB · Local</span>
-          </a>
-          <a href="applist/habittracker/index.html" class="hero-callout hero-callout--2">
-            <span class="lb-cat-dot dot-emerald" aria-hidden="true"></span>
-            <span>HabitTracker</span>
-            <span class="muted">Streaks · 0 Ads</span>
-          </a>
-          <a href="applist/shizuku_fps_meter/shizuku_fps_meter.html" class="hero-callout hero-callout--3">
-            <span class="lb-cat-dot dot-blue" aria-hidden="true"></span>
-            <span>Shizuku FPS</span>
-            <span class="muted">120Hz · Rootless</span>
-          </a>
-
-          <div class="ribbon-mask">
-            <div class="ribbon-stream">
-              <!-- Set 1 -->
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">CashTrack</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-orange"></span> Finance</span>
-                </div>
-                <div class="spec-slip-row"><span>SMS Extraction</span><span>Local</span></div>
-                <div class="spec-slip-row"><span>Room Storage</span><span>AES-256</span></div>
-                <div class="spec-slip-total"><span>Trackers</span><span>0 SDKs</span></div>
-                <div class="spec-slip-status">VERIFIED · ON-DEVICE</div>
-                <div class="spec-barcode" aria-hidden="true"></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">HabitTracker</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-emerald"></span> Habits</span>
-                </div>
-                <div class="spec-slip-row"><span>Streak Engine</span><span>60 FPS</span></div>
-                <div class="spec-slip-row"><span>Biometric Vault</span><span>Ready</span></div>
-                <div class="spec-slip-total"><span>Cold Boot</span><span>140 ms</span></div>
-                <div class="spec-slip-status">VERIFIED · PRIVACY 1.0</div>
-                <div class="spec-barcode" aria-hidden="true"></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Unreel</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-purple"></span> Wellbeing</span>
-                </div>
-                <div class="spec-slip-row"><span>Kotlin Multiplatform</span><span>KMP</span></div>
-                <div class="spec-slip-row"><span>SQLDelight DB</span><span>Local</span></div>
-                <div class="spec-slip-total"><span>Content Read</span><span>False</span></div>
-                <div class="spec-slip-status">VERIFIED · ZERO TELEMETRY</div>
-                <div class="spec-barcode" aria-hidden="true"></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Game Turbo</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-blue"></span> Gaming</span>
-                </div>
-                <div class="spec-slip-row"><span>Frame Pacing</span><span>Stable</span></div>
-                <div class="spec-slip-row"><span>Shizuku Binder</span><span>Rootless</span></div>
-                <div class="spec-slip-total"><span>Overhead</span><span>&lt; 1.2%</span></div>
-                <div class="spec-slip-status">VERIFIED · NATIVE IPC</div>
-                <div class="spec-barcode" aria-hidden="true"></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Living Gallery</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-amber"></span> Widgets</span>
-                </div>
-                <div class="spec-slip-row"><span>Material You</span><span>Dynamic</span></div>
-                <div class="spec-slip-row"><span>Network Access</span><span>None</span></div>
-                <div class="spec-slip-total"><span>Install Size</span><span>3.4 MB</span></div>
-                <div class="spec-slip-status">VERIFIED · 100% OFFLINE</div>
-                <div class="spec-barcode" aria-hidden="true"></div>
-              </div>
-
-              <!-- Set 2 (seamless loop) -->
-              <div class="spec-slip" aria-hidden="true">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">CashTrack</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-orange"></span> Finance</span>
-                </div>
-                <div class="spec-slip-row"><span>SMS Extraction</span><span>Local</span></div>
-                <div class="spec-slip-row"><span>Room Storage</span><span>AES-256</span></div>
-                <div class="spec-slip-total"><span>Trackers</span><span>0 SDKs</span></div>
-                <div class="spec-slip-status">VERIFIED · ON-DEVICE</div>
-                <div class="spec-barcode"></div>
-              </div>
-              <div class="spec-slip" aria-hidden="true">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">HabitTracker</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-emerald"></span> Habits</span>
-                </div>
-                <div class="spec-slip-row"><span>Streak Engine</span><span>60 FPS</span></div>
-                <div class="spec-slip-row"><span>Biometric Vault</span><span>Ready</span></div>
-                <div class="spec-slip-total"><span>Cold Boot</span><span>140 ms</span></div>
-                <div class="spec-slip-status">VERIFIED · PRIVACY 1.0</div>
-                <div class="spec-barcode"></div>
-              </div>
-              <div class="spec-slip" aria-hidden="true">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Unreel</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-purple"></span> Wellbeing</span>
-                </div>
-                <div class="spec-slip-row"><span>Kotlin Multiplatform</span><span>KMP</span></div>
-                <div class="spec-slip-row"><span>SQLDelight DB</span><span>Local</span></div>
-                <div class="spec-slip-total"><span>Content Read</span><span>False</span></div>
-                <div class="spec-slip-status">VERIFIED · ZERO TELEMETRY</div>
-                <div class="spec-barcode"></div>
-              </div>
-              <div class="spec-slip" aria-hidden="true">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Game Turbo</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-blue"></span> Gaming</span>
-                </div>
-                <div class="spec-slip-row"><span>Frame Pacing</span><span>Stable</span></div>
-                <div class="spec-slip-row"><span>Shizuku Binder</span><span>Rootless</span></div>
-                <div class="spec-slip-total"><span>Overhead</span><span>&lt; 1.2%</span></div>
-                <div class="spec-slip-status">VERIFIED · NATIVE IPC</div>
-                <div class="spec-barcode"></div>
-              </div>
-              <div class="spec-slip" aria-hidden="true">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Living Gallery</span>
-                  <span class="spec-slip-badge"><span class="lb-cat-dot dot-amber"></span> Widgets</span>
-                </div>
-                <div class="spec-slip-row"><span>Material You</span><span>Dynamic</span></div>
-                <div class="spec-slip-row"><span>Network Access</span><span>None</span></div>
-                <div class="spec-slip-total"><span>Install Size</span><span>3.4 MB</span></div>
-                <div class="spec-slip-status">VERIFIED · 100% OFFLINE</div>
-                <div class="spec-barcode"></div>
-              </div>
-            </div>
+        <!-- Portfolio App Stream (replaces paper roll) -->
+        <div class="portfolio-stage lb-reveal is-visible" aria-label="Featured portfolio applications">
+          <div class="hero-callout-row">
+            <a href="applist/cashtrack/cashtrack.html" class="hero-callout hero-callout--1">
+              <span class="lb-cat-dot dot-orange" aria-hidden="true"></span>
+              <span>CashTrack</span>
+              <span class="muted">Spendr UI</span>
+            </a>
+            <a href="applist/habittracker/index.html" class="hero-callout hero-callout--2">
+              <span class="lb-cat-dot dot-emerald" aria-hidden="true"></span>
+              <span>HabitTracker</span>
+              <span class="muted">Streaks · Biometric</span>
+            </a>
+            <a href="applist/shizuku_fps_meter/shizuku_fps_meter.html" class="hero-callout hero-callout--3">
+              <span class="lb-cat-dot dot-blue" aria-hidden="true"></span>
+              <span>Shizuku FPS</span>
+              <span class="muted">Rootless IPC</span>
+            </a>
           </div>
 
-          <div class="roller-cylinder roller-cylinder--steel" aria-hidden="true"></div>
-          <div class="roller-cylinder roller-cylinder--emerald" aria-hidden="true"></div>
+          <div class="app-stream-mask">
+            <div class="app-stream-track">
+              <!-- Set 1: Portfolio Apps -->
+              <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/cashtrack/logo.png" alt="CashTrack icon" />
+                    <div>
+                      <div class="portfolio-mini-title">CashTrack</div>
+                      <div class="portfolio-mini-sub">SMS Sync · Gemini Pro</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-orange"></span>Finance</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Room DB · Biometric Vault</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/habittracker/index.html" class="portfolio-mini-card">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/habittracker/logo.png" alt="HabitTracker icon" />
+                    <div>
+                      <div class="portfolio-mini-title">HabitTracker</div>
+                      <div class="portfolio-mini-sub">Streaks · Habit Flow</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-emerald"></span>Habits</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Interactive Widgets</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/unreel/unreel.html" class="portfolio-mini-card">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/unreel/logo.png" alt="Unreel icon" />
+                    <div>
+                      <div class="portfolio-mini-title">Unreel</div>
+                      <div class="portfolio-mini-sub">Clean KMP · Compose / SwiftUI</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-purple"></span>Wellbeing</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>SQLDelight · Scroll Shield</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/game_turbo/game_turbo.html" class="portfolio-mini-card">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/game_turbo/game_turbo_logo.png" alt="Game Turbo icon" />
+                    <div>
+                      <div class="portfolio-mini-title">Game Turbo</div>
+                      <div class="portfolio-mini-sub">Frame Stability · Booster</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-rose"></span>Gaming</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Android Performance</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/photo_widget/photo_widget.html" class="portfolio-mini-card">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/photo_widget/photo_widget_logo.png" alt="Living Gallery icon" />
+                    <div>
+                      <div class="portfolio-mini-title">Living Gallery</div>
+                      <div class="portfolio-mini-sub">Material You · Shape Mask</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-amber"></span>Widgets</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Dynamic Photo Frames</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <!-- Set 2: Seamless Loop -->
+              <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/cashtrack/logo.png" alt="" />
+                    <div>
+                      <div class="portfolio-mini-title">CashTrack</div>
+                      <div class="portfolio-mini-sub">SMS Sync · Gemini Pro</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-orange"></span>Finance</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Room DB · Biometric Vault</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/habittracker/index.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/habittracker/logo.png" alt="" />
+                    <div>
+                      <div class="portfolio-mini-title">HabitTracker</div>
+                      <div class="portfolio-mini-sub">Streaks · Habit Flow</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-emerald"></span>Habits</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Interactive Widgets</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/unreel/unreel.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/unreel/logo.png" alt="" />
+                    <div>
+                      <div class="portfolio-mini-title">Unreel</div>
+                      <div class="portfolio-mini-sub">Clean KMP · Compose / SwiftUI</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-purple"></span>Wellbeing</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>SQLDelight · Scroll Shield</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/game_turbo/game_turbo.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/game_turbo/game_turbo_logo.png" alt="" />
+                    <div>
+                      <div class="portfolio-mini-title">Game Turbo</div>
+                      <div class="portfolio-mini-sub">Frame Stability · Booster</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-rose"></span>Gaming</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Android Performance</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+
+              <a href="applist/photo_widget/photo_widget.html" class="portfolio-mini-card" aria-hidden="true" tabindex="-1">
+                <div class="portfolio-mini-top">
+                  <div class="portfolio-mini-brand">
+                    <img class="portfolio-mini-icon" src="applist/photo_widget/photo_widget_logo.png" alt="" />
+                    <div>
+                      <div class="portfolio-mini-title">Living Gallery</div>
+                      <div class="portfolio-mini-sub">Material You · Shape Mask</div>
+                    </div>
+                  </div>
+                  <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-amber"></span>Widgets</span>
+                </div>
+                <div class="portfolio-mini-meta">
+                  <span>Dynamic Photo Frames</span>
+                  <span class="status">OPEN ↗</span>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1148,12 +1310,12 @@
             <div class="kpi-label">Median Cold Start</div>
           </div>
           <div>
-            <div class="kpi-value lb-tabular">100%</div>
-            <div class="kpi-label">On-Device Storage</div>
+            <div class="kpi-value lb-tabular">13+</div>
+            <div class="kpi-label">Published Apps</div>
           </div>
           <div>
-            <div class="kpi-value lb-tabular">13+</div>
-            <div class="kpi-label">Bespoke App Themes</div>
+            <div class="kpi-value lb-tabular">0</div>
+            <div class="kpi-label">Ad Tracker SDKs</div>
           </div>
         </div>
       </div>
@@ -1177,36 +1339,58 @@
           </div>
         </div>
 
-        <div class="craft-diagonal-stream" aria-hidden="true">
-          <div class="craft-diagonal-inner">
-            <div class="spec-slip">
-              <div class="spec-slip-head">
-                <span class="spec-slip-title">Serene Interval</span>
-                <span class="spec-slip-badge"><span class="lb-cat-dot dot-purple"></span> Timer</span>
+        <!-- Staggered Portfolio App Cards (replaces diagonal paper roll) -->
+        <div class="craft-app-stack">
+          <a href="applist/serene_interval_countdown/serene_interval_countdown.html" class="portfolio-mini-card">
+            <div class="portfolio-mini-top">
+              <div class="portfolio-mini-brand">
+                <img class="portfolio-mini-icon" src="applist/serene_interval_countdown/serene_logo.png" alt="Serene Interval icon" />
+                <div>
+                  <div class="portfolio-mini-title">Serene Interval</div>
+                  <div class="portfolio-mini-sub">Timer · Focus Widgets</div>
+                </div>
               </div>
-              <div class="spec-slip-row"><span>Interval Precision</span><span>1 ms</span></div>
-              <div class="spec-slip-row"><span>Background Wake</span><span>Exact</span></div>
-              <div class="spec-slip-total"><span>Bundle</span><span>2.8 MB</span></div>
+              <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-purple"></span>Widgets</span>
             </div>
-            <div class="spec-slip">
-              <div class="spec-slip-head">
-                <span class="spec-slip-title">GPS Speedometer</span>
-                <span class="spec-slip-badge"><span class="lb-cat-dot dot-blue"></span> Travel</span>
+            <div class="portfolio-mini-meta">
+              <span>Interval Countdown</span>
+              <span class="status">OPEN ↗</span>
+            </div>
+          </a>
+
+          <a href="applist/speedometer/speedometer.html" class="portfolio-mini-card">
+            <div class="portfolio-mini-top">
+              <div class="portfolio-mini-brand">
+                <img class="portfolio-mini-icon" src="applist/speedometer/gps_speedometer_app_logo.png" alt="GPS Speedometer icon" />
+                <div>
+                  <div class="portfolio-mini-title">GPS Speedometer</div>
+                  <div class="portfolio-mini-sub">Analog &amp; Digital Gauges</div>
+                </div>
               </div>
-              <div class="spec-slip-row"><span>Telemetry Rate</span><span>10 Hz</span></div>
-              <div class="spec-slip-row"><span>HUD Mode</span><span>Ready</span></div>
-              <div class="spec-slip-total"><span>Account Needed</span><span>None</span></div>
+              <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-blue"></span>Utilities</span>
             </div>
-            <div class="spec-slip">
-              <div class="spec-slip-head">
-                <span class="spec-slip-title">Expense Tracker</span>
-                <span class="spec-slip-badge"><span class="lb-cat-dot dot-orange"></span> Finance</span>
+            <div class="portfolio-mini-meta">
+              <span>Live Sensor Telemetry</span>
+              <span class="status">OPEN ↗</span>
+            </div>
+          </a>
+
+          <a href="applist/expense_tracker/expense_tracker.html" class="portfolio-mini-card">
+            <div class="portfolio-mini-top">
+              <div class="portfolio-mini-brand">
+                <img class="portfolio-mini-icon" src="applist/expense_tracker/expense_tracker_app_logo.png" alt="Expense Tracker icon" />
+                <div>
+                  <div class="portfolio-mini-title">Expense Tracker</div>
+                  <div class="portfolio-mini-sub">Personal Budget Ledger</div>
+                </div>
               </div>
-              <div class="spec-slip-row"><span>Offline Ledger</span><span>SQLite</span></div>
-              <div class="spec-slip-row"><span>CSV Export</span><span>Instant</span></div>
-              <div class="spec-slip-total"><span>Cloud Sync</span><span>Optional</span></div>
+              <span class="portfolio-mini-badge"><span class="lb-cat-dot dot-orange"></span>Finance</span>
             </div>
-          </div>
+            <div class="portfolio-mini-meta">
+              <span>SQLite · CSV Export</span>
+              <span class="status">OPEN ↗</span>
+            </div>
+          </a>
         </div>
 
         <div class="craft-out-heading">
@@ -1221,38 +1405,49 @@
     <!-- 02 / ARCHITECTURE INSPECTOR -->
     <section id="sec-architecture" class="story-section lb-container">
       <div class="inspector-grid lb-reveal">
-        <div class="scanner-stage" aria-hidden="true">
-          <div class="scanner-ribbon">
-            <div class="spec-slip">
-              <div class="spec-slip-head">
-                <span class="spec-slip-title">CashTrack</span>
-                <span class="spec-slip-badge">v3.4</span>
+        <div class="scanner-stage">
+          <div class="scanner-app-column">
+            <a href="applist/cashtrack/cashtrack.html" class="portfolio-mini-card">
+              <div class="portfolio-mini-top">
+                <div class="portfolio-mini-brand">
+                  <img class="portfolio-mini-icon" src="applist/cashtrack/logo.png" alt="CashTrack icon" />
+                  <div>
+                    <div class="portfolio-mini-title">CashTrack</div>
+                    <div class="portfolio-mini-sub">Encrypted Room DB</div>
+                  </div>
+                </div>
+                <span class="portfolio-mini-badge">v3.4</span>
               </div>
-              <div class="spec-slip-row"><span>Room Encryption</span><span>Active</span></div>
-              <div class="spec-slip-row"><span>SMS Parser</span><span>Offline</span></div>
-              <div class="spec-slip-total"><span>Audit</span><span>Pass</span></div>
-            </div>
-            <div class="spec-slip">
-              <div class="spec-slip-head">
-                <span class="spec-slip-title">Unreel</span>
-                <span class="spec-slip-badge">KMP</span>
+            </a>
+
+            <a href="applist/unreel/unreel.html" class="portfolio-mini-card">
+              <div class="portfolio-mini-top">
+                <div class="portfolio-mini-brand">
+                  <img class="portfolio-mini-icon" src="applist/unreel/logo.png" alt="Unreel icon" />
+                  <div>
+                    <div class="portfolio-mini-title">Unreel</div>
+                    <div class="portfolio-mini-sub">SQLDelight · KMP</div>
+                  </div>
+                </div>
+                <span class="portfolio-mini-badge">KMP</span>
               </div>
-              <div class="spec-slip-row"><span>SQLDelight</span><span>Local</span></div>
-              <div class="spec-slip-row"><span>Window Text</span><span>Blocked</span></div>
-              <div class="spec-slip-total"><span>Audit</span><span>Pass</span></div>
-            </div>
-            <div class="spec-slip">
-              <div class="spec-slip-head">
-                <span class="spec-slip-title">HabitTracker</span>
-                <span class="spec-slip-badge">Compose</span>
+            </a>
+
+            <a href="applist/habittracker/index.html" class="portfolio-mini-card">
+              <div class="portfolio-mini-top">
+                <div class="portfolio-mini-brand">
+                  <img class="portfolio-mini-icon" src="applist/habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow icon" />
+                  <div>
+                    <div class="portfolio-mini-title">Habit Flow</div>
+                    <div class="portfolio-mini-sub">Biometric · Optional Sync</div>
+                  </div>
+                </div>
+                <span class="portfolio-mini-badge">Compose</span>
               </div>
-              <div class="spec-slip-row"><span>Biometric Lock</span><span>Hardware</span></div>
-              <div class="spec-slip-row"><span>Streak Calc</span><span>Instant</span></div>
-              <div class="spec-slip-total"><span>Audit</span><span>Pass</span></div>
-            </div>
+            </a>
           </div>
 
-          <div class="scanner-bar">
+          <div class="scanner-bar" aria-hidden="true">
             <div class="scanner-slit"></div>
             <div class="scanner-leds">
               <span></span><span></span><span></span>
@@ -1277,7 +1472,7 @@
                 <button type="button" role="tab" id="tab-privacy" aria-selected="false" class="inspector-tab">Privacy</button>
                 <button type="button" role="tab" id="tab-stack" aria-selected="false" class="inspector-tab">Stack</button>
               </div>
-              <span class="inspector-status">Verified · 100%</span>
+              <span class="inspector-status">Verified · Clean</span>
             </div>
 
             <div class="inspector-body">
@@ -1286,8 +1481,8 @@
 {
   <span class="tok-key">"studio"</span>: <span class="tok-str">"Lean Bytes"</span>,
   <span class="tok-key">"architecture"</span>: <span class="tok-str">"Local-First / KMP"</span>,
-  <span class="tok-key">"storage"</span>: [<span class="tok-str">"Room DB"</span>, <span class="tok-str">"SQLDelight"</span>],
-  <span class="tok-key">"permissions"</span>: <span class="tok-str">"Strict Least-Privilege"</span>,
+  <span class="tok-key">"storage"</span>: [<span class="tok-str">"Room DB"</span>, <span class="tok-str">"SQLDelight"</span>, <span class="tok-str">"Optional Sync"</span>],
+  <span class="tok-key">"permissions"</span>: <span class="tok-str">"Least-Privilege"</span>,
   <span class="tok-key">"telemetry_sdks"</span>: <span class="tok-num">0</span>,
   <span class="tok-key">"individual_app_themes"</span>: <span class="tok-bool">true</span>,
   <span class="tok-key">"cold_start_target_ms"</span>: <span class="tok-num">140</span>
@@ -1297,8 +1492,8 @@
               <div role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" hidden="until-found">
                 <div class="inspector-kv-grid">
                   <div class="inspector-kv-item">
-                    <div class="inspector-kv-label">Data Residency</div>
-                    <div class="inspector-kv-val">100% On-Device Sandbox</div>
+                    <div class="inspector-kv-label">Storage Architecture</div>
+                    <div class="inspector-kv-val">Local-First (Optional Cloud Sync)</div>
                   </div>
                   <div class="inspector-kv-item">
                     <div class="inspector-kv-label">Third-Party Trackers</div>
@@ -1309,8 +1504,8 @@
                     <div class="inspector-kv-val">Disabled (canRetrieveWindowContent="false")</div>
                   </div>
                   <div class="inspector-kv-item">
-                    <div class="inspector-kv-label">Local Security</div>
-                    <div class="inspector-kv-val">Hardware Biometric + Encrypted DB</div>
+                    <div class="inspector-kv-label">Access Security</div>
+                    <div class="inspector-kv-val">Biometric Lock &amp; Sandboxed DB</div>
                   </div>
                 </div>
               </div>
@@ -1341,7 +1536,7 @@
           <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem;">
             <span class="lb-stat-pill">Languages <strong>Kotlin / Swift</strong></span>
             <span class="lb-stat-pill">Storage <strong>SQLite / Room</strong></span>
-            <span class="lb-stat-pill">Offline-First <strong>Yes</strong></span>
+            <span class="lb-stat-pill">Local-First <strong>Yes</strong></span>
           </div>
         </div>
       </div>
@@ -1391,7 +1586,7 @@
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Finance</span>
               <span class="ledger-meta ledger-col-hide-sm">Spendr UI</span>
-              <span class="ledger-verified">LOCAL ✓</span>
+              <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
@@ -1403,7 +1598,7 @@
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Habits</span>
               <span class="ledger-meta ledger-col-hide-sm">Streaks</span>
-              <span class="ledger-verified">LOCAL ✓</span>
+              <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
@@ -1415,7 +1610,7 @@
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Wellbeing</span>
               <span class="ledger-meta ledger-col-hide-sm">Clean KMP</span>
-              <span class="ledger-verified">LOCAL ✓</span>
+              <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
@@ -1439,7 +1634,7 @@
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Widgets</span>
               <span class="ledger-meta ledger-col-hide-sm">Material You</span>
-              <span class="ledger-verified">LOCAL ✓</span>
+              <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
@@ -1463,7 +1658,7 @@
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Widgets</span>
               <span class="ledger-meta ledger-col-hide-sm">Intervals</span>
-              <span class="ledger-verified">LOCAL ✓</span>
+              <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
 
@@ -1475,7 +1670,7 @@
               </span>
               <span class="ledger-meta ledger-col-hide-sm">Utilities</span>
               <span class="ledger-meta ledger-col-hide-sm">Sensors</span>
-              <span class="ledger-verified">LOCAL ✓</span>
+              <span class="ledger-verified">ACTIVE ✓</span>
               <span class="ledger-open">OPEN ↗</span>
             </a>
           </div>
@@ -1503,7 +1698,7 @@
             <span class="lb-muted-line">Android deserves.</span>
           </h2>
           <p class="lb-lead" style="margin-top: 1.35rem;">
-            Rootless Shizuku IPC for system telemetry, encrypted Room &amp; SQLDelight databases for instant offline reads, and native Glance widgets that feel part of the OS.
+            Rootless Shizuku IPC for system telemetry, encrypted Room &amp; SQLDelight databases for fast local reads, and native Glance widgets that feel part of the OS.
           </p>
         </div>
 
@@ -1573,52 +1768,71 @@
     <!-- 05 / GET STARTED -->
     <section id="sec-start" class="story-section lb-container">
       <div class="closing-grid lb-reveal">
-        <div class="roller-stage" style="height: 330px;" aria-hidden="true">
-          <div class="ribbon-mask" style="height: 320px; width: 225px; transform: rotateY(8deg) rotateX(4deg);">
-            <div class="ribbon-stream">
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Habit Flow</span>
-                  <span class="spec-slip-badge">Compose</span>
+        <!-- Portfolio App Bento Preview (replaces roller ribbon) -->
+        <div class="closing-bento" aria-label="More portfolio applications">
+          <a href="applist/shizuku_booster/shizuku_booster.html" class="portfolio-mini-card">
+            <div class="portfolio-mini-top">
+              <div class="portfolio-mini-brand">
+                <img class="portfolio-mini-icon" src="applist/shizuku_booster/shizuku_game_booster_app_logo.png" alt="Shizuku Game Booster icon" />
+                <div>
+                  <div class="portfolio-mini-title">Shizuku Booster</div>
+                  <div class="portfolio-mini-sub">GFX &amp; Gaming</div>
                 </div>
-                <div class="spec-slip-row"><span>Biometric Lock</span><span>Enabled</span></div>
-                <div class="spec-slip-total"><span>Status</span><span>Ready</span></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Countdown Widget</span>
-                  <span class="spec-slip-badge">Widget</span>
-                </div>
-                <div class="spec-slip-row"><span>Live Updates</span><span>Exact</span></div>
-                <div class="spec-slip-total"><span>Status</span><span>Ready</span></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">FPS Meter</span>
-                  <span class="spec-slip-badge">Overlay</span>
-                </div>
-                <div class="spec-slip-row"><span>Refresh Rate</span><span>120 Hz</span></div>
-                <div class="spec-slip-total"><span>Status</span><span>Ready</span></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Habit Flow</span>
-                  <span class="spec-slip-badge">Compose</span>
-                </div>
-                <div class="spec-slip-row"><span>Biometric Lock</span><span>Enabled</span></div>
-                <div class="spec-slip-total"><span>Status</span><span>Ready</span></div>
-              </div>
-              <div class="spec-slip">
-                <div class="spec-slip-head">
-                  <span class="spec-slip-title">Countdown Widget</span>
-                  <span class="spec-slip-badge">Widget</span>
-                </div>
-                <div class="spec-slip-row"><span>Live Updates</span><span>Exact</span></div>
-                <div class="spec-slip-total"><span>Status</span><span>Ready</span></div>
               </div>
             </div>
-          </div>
-          <div class="roller-cylinder roller-cylinder--emerald" style="left: calc(50% - 170px); right: auto; bottom: 52px;"></div>
+            <div class="portfolio-mini-meta">
+              <span>Shizuku API</span>
+              <span class="status">OPEN ↗</span>
+            </div>
+          </a>
+
+          <a href="applist/fps_meter/fps_meter.html" class="portfolio-mini-card">
+            <div class="portfolio-mini-top">
+              <div class="portfolio-mini-brand">
+                <img class="portfolio-mini-icon" src="applist/fps_meter/fps_meter_app_logo.png" alt="FPS Meter icon" />
+                <div>
+                  <div class="portfolio-mini-title">FPS Meter</div>
+                  <div class="portfolio-mini-sub">120 Hz Overlay</div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-mini-meta">
+              <span>Live Telemetry</span>
+              <span class="status">OPEN ↗</span>
+            </div>
+          </a>
+
+          <a href="applist/countdownwid/countdownwidget.html" class="portfolio-mini-card">
+            <div class="portfolio-mini-top">
+              <div class="portfolio-mini-brand">
+                <img class="portfolio-mini-icon" src="applist/countdownwid/countdown_app_logo.png" alt="Countdown Widget icon" />
+                <div>
+                  <div class="portfolio-mini-title">Countdown</div>
+                  <div class="portfolio-mini-sub">Milestone Widgets</div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-mini-meta">
+              <span>Home Screen</span>
+              <span class="status">OPEN ↗</span>
+            </div>
+          </a>
+
+          <a href="applist/habittracker/index.html" class="portfolio-mini-card">
+            <div class="portfolio-mini-top">
+              <div class="portfolio-mini-brand">
+                <img class="portfolio-mini-icon" src="applist/habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow icon" />
+                <div>
+                  <div class="portfolio-mini-title">Habit Flow</div>
+                  <div class="portfolio-mini-sub">Optional Cloud Sync</div>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-mini-meta">
+              <span>Biometric Lock</span>
+              <span class="status">OPEN ↗</span>
+            </div>
+          </a>
         </div>
 
         <div>
@@ -1631,7 +1845,7 @@
             <span class="lb-muted-line">the full suite.</span>
           </h2>
           <p class="lb-lead" style="margin-top: 1.35rem;">
-            Browse all 13 Android utilities or inspect every permission and storage guarantee in our technical transparency portfolio.
+            Browse all 13 Android utilities or inspect every permission and data handling guarantee in our technical transparency portfolio.
           </p>
           <div class="hero-actions">
             <a class="btn-secondary-dark" href="applist/portfolio.html">Read portfolio</a>

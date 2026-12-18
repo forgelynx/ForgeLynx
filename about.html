@@ -28,9 +28,35 @@
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 340px) {
       .metrics-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .about-hero {
+        padding-block: 5.75rem 2.5rem;
+      }
+      .about-section {
+        padding-block: 3.5rem;
+      }
+      .metric-card {
+        padding: 1rem 1.1rem;
+      }
+      .metric-val {
+        font-size: 1.55rem;
+      }
+      .pillar-card,
+      .principles-box,
+      .founder-card,
+      .contact-card,
+      .composer-card {
+        padding: 1.25rem;
+      }
+      .about-hero a.btn-primary-light,
+      .about-hero a.btn-secondary-dark {
+        flex: 1 1 100%;
       }
     }
 
@@ -263,6 +289,17 @@
       outline: none;
       border-color: var(--accent-emerald);
       box-shadow: 0 0 0 3px rgba(44, 230, 142, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .lb-input,
+      .lb-select,
+      .lb-textarea {
+        font-size: 16px;
+      }
+      #contact-form button[type="submit"] {
+        width: 100%;
+      }
     }
   </style>
 </head>
