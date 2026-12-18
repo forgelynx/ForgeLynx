@@ -1,516 +1,712 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Lean Bytes Ecosystem | Explore Applications</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link rel="icon" type="image/svg+xml" href="../assets/brand-logo.svg">
-    <script id="tailwind-config">
-          tailwind.config = {
-            darkMode: "class",
-            theme: {
-              extend: {
-                "colors": {
-                    "on-primary": "#00594f",
-                    "background": "#070e1c",
-                    "tertiary-dim": "#5bf083",
-                    "on-secondary": "#005d52",
-                    "error-container": "#9f0519",
-                    "error-dim": "#d7383b",
-                    "secondary-dim": "#5eead4",
-                    "inverse-primary": "#006b60",
-                    "error": "#ff716c",
-                    "tertiary-fixed": "#6bff8f",
-                    "tertiary-fixed-dim": "#5bf083",
-                    "on-primary-container": "#002b26",
-                    "primary-fixed": "#6af2de",
-                    "on-secondary-fixed": "#00483f",
-                    "on-secondary-container": "#ddfff6",
-                    "surface-container": "#11192a",
-                    "on-tertiary-fixed": "#004a1d",
-                    "on-surface": "#e2e8fc",
-                    "primary-container": "#10b7a5",
-                    "secondary": "#6ef9e2",
-                    "primary-fixed-dim": "#5ae4d0",
-                    "on-primary-fixed": "#00443c",
-                    "on-tertiary": "#00692c",
-                    "surface-dim": "#070e1c",
-                    "surface": "#070e1c",
-                    "on-error": "#490006",
-                    "secondary-fixed-dim": "#5eead4",
-                    "on-background": "#e2e8fc",
-                    "primary-dim": "#5ae4d0",
-                    "on-surface-variant": "#a4abbe",
-                    "inverse-on-surface": "#4e5566",
-                    "surface-container-highest": "#1c263a",
-                    "surface-container-lowest": "#000000",
-                    "on-secondary-fixed-variant": "#00675b",
-                    "on-error-container": "#ffa8a3",
-                    "on-tertiary-fixed-variant": "#006a2d",
-                    "surface-tint": "#6af2de",
-                    "on-primary-fixed-variant": "#006359",
-                    "surface-bright": "#212c42",
-                    "secondary-fixed": "#6ef9e2",
-                    "tertiary-container": "#6bff8f",
-                    "surface-container-low": "#0b1323",
-                    "inverse-surface": "#f9f9ff",
-                    "secondary-container": "#006b5e",
-                    "outline-variant": "#414858",
-                    "tertiary": "#c5ffc9",
-                    "surface-container-high": "#161f32",
-                    "outline": "#6f7587",
-                    "surface-variant": "#1c263a",
-                    "on-tertiary-container": "#005f28",
-                    "primary": "#6af2de"
-                },
-                "fontFamily": {
-                    "headline": ["Inter"],
-                    "body": ["Inter"],
-                    "label": ["Inter"]
-                }
-              },
-            },
-          }
-    </script>
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #070e1c; color: #e2e8fc; min-height: 100vh; }
-        .glass { backdrop-filter: blur(24px); background-color: rgba(33, 44, 66, 0.4); }
-        .glow-shadow:hover { box-shadow: 0 0 40px rgba(20, 184, 166, 0.15); }
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        .app-tile {
-            border-radius: 18px;
-            background: rgba(17, 25, 42, 0.72);
-            border: 1px solid rgba(65, 72, 88, 0.24);
-            min-height: 100%;
-        }
-        .app-logo {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .app-chip {
-            display: inline-flex;
-            align-items: center;
-            border-radius: 999px;
-            border: 1px solid rgba(106, 242, 222, 0.18);
-            background: rgba(106, 242, 222, 0.06);
-            color: #a4fff0;
-            padding: 0.35rem 0.65rem;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .app-action {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .fallback-logo {
-            background: linear-gradient(135deg, rgba(106, 242, 222, 0.14), rgba(74, 144, 226, 0.18));
-            color: #6af2de;
-        }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #070e1c; }
-        ::-webkit-scrollbar-thumb { background: #1c263a; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #6af2de; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog | Lean Bytes Ecosystem</title>
+  <meta name="description" content="Explore all 12+ Lean Bytes Android applications—from habit engines and finance trackers to rootless Shizuku performance monitors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/brand-logo.svg" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <style>
+    .catalog-hero {
+      padding-block: clamp(7.5rem, 10vw, 9rem) 2.5rem;
+    }
 
-        @media (max-width: 768px) {
-            .page-nav > div { padding: 1rem !important; }
-            .page-nav-links { gap: 1rem; }
-            .page-nav a { font-size: 0.72rem; letter-spacing: 0.12em; }
-            header { padding: 7rem 1rem 3rem; }
-            main { padding-left: 1rem !important; padding-right: 1rem !important; }
-            .app-tile { border-radius: 16px; padding: 1.35rem !important; }
-        }
-    </style>
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-top: 2.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(16, 19, 22, 0.86);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-field label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .search-field input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-field input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .search-field input:focus {
+      outline: none;
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(44, 230, 142, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 0.85rem;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-chip {
+      appearance: none;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .catalog-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-block: 1.5rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding-bottom: 5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .app-card[hidden] {
+      display: none;
+    }
+
+    .app-tile {
+      height: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .app-tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .app-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .app-card:hover .app-logo-box {
+      transform: scale(1.05);
+    }
+
+    .app-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .app-badge-pill--new {
+      border-color: rgba(44, 230, 142, 0.3);
+      background: rgba(44, 230, 142, 0.08);
+      color: var(--accent-emerald);
+    }
+
+    .app-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0 0 0.45rem;
+      transition: color 0.18s ease;
+    }
+
+    .app-card:hover .app-title {
+      color: var(--accent-emerald);
+    }
+
+    .app-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .app-chip {
+      padding: 0.24rem 0.55rem;
+      border-radius: 6px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .app-tile-foot {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .app-card:hover .app-tile-foot {
+      color: var(--text-primary);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+  </style>
 </head>
-<body class="selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<body class="lb-site">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="lb-bg-grid" aria-hidden="true"></div>
+  <div class="lb-ambient-glow" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav class="page-nav fixed top-0 w-full z-50 bg-slate-950/50 backdrop-blur-md border-b border-slate-800/30">
-        <div class="flex justify-between items-center px-12 py-5 w-full">
-            <a href="../index.html" class="flex items-center gap-3 group">
-              <img src="../assets/brand-logo.svg" alt="Lean Bytes Logo" class="w-10 h-10 group-hover:scale-110 transition-transform duration-300">
-              <span class="text-2xl font-extrabold tracking-tighter text-slate-100 italic">Lean Bytes</span>
-            </a>
-            <div class="page-nav-links flex items-center md:space-x-10 space-x-4">
-                <a class="text-primary font-bold text-sm uppercase tracking-widest border-b-2 border-primary pb-1" href="apps.html">Catalog</a>
-                <a class="text-slate-400 hover:text-teal-400 transition-colors font-medium text-sm uppercase tracking-widest" href="portfolio.html">Portfolio</a>
-                <a class="text-slate-400 hover:text-teal-400 transition-colors font-medium text-sm uppercase tracking-widest" href="../about.html">About</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../index.html">
+        <span class="site-logo-mark" aria-hidden="true">
+          <img src="../assets/brand-logo.svg" alt="" />
+        </span>
+        <span>Lean Bytes</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-menu">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="apps.html" aria-current="page">Catalog</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-link-muted" href="../about.html#contact">Contact</a>
+        <a class="btn-primary-light btn-compact" href="portfolio.html">
+          <span>Portfolio</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-button" type="button" popovertarget="mobile-nav" aria-controls="mobile-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="mobile-nav-popover" popover="auto">
+    <ul class="mobile-nav-list">
+      <li><a href="../index.html">Overview <span class="lb-mono">00</span></a></li>
+      <li><a href="apps.html" aria-current="page">App Catalog <span class="lb-mono">12</span></a></li>
+      <li><a href="portfolio.html">Technical Portfolio <span class="lb-mono">DOC</span></a></li>
+      <li><a href="../about.html">About &amp; Contact <span class="lb-mono">MS</span></a></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="lb-container">
+    <section class="catalog-hero">
+      <div class="lb-eyebrow" style="margin-bottom: 1.15rem;">
+        <span class="lb-status-dot" aria-hidden="true"></span>
+        <span>Ecosystem · Application Catalog</span>
+      </div>
+      <h1 class="lb-display">
+        Our applications,
+        <span class="lb-muted-line">each with its own craft.</span>
+      </h1>
+      <p class="lb-lead" style="margin-top: 1.25rem;">
+        Single-purpose utilities built for clarity, local privacy, and millisecond cold starts. Selecting any card opens that app's dedicated page and theme.
+      </p>
+
+      <div class="catalog-toolbar">
+        <div class="search-field">
+          <label for="appSearch">Search applications by name or technical feature</label>
+          <span class="search-icon" aria-hidden="true">/</span>
+          <input type="search" id="appSearch" placeholder="Search apps or capabilities..." autocomplete="off" />
+        </div>
+
+        <div class="filter-bar" id="filterContainer" role="group" aria-label="Filter applications by category">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="gaming" aria-pressed="false">Gaming</button>
+          <button type="button" class="filter-chip" data-filter="finance" aria-pressed="false">Finance</button>
+          <button type="button" class="filter-chip" data-filter="widgets" aria-pressed="false">Widgets</button>
+          <button type="button" class="filter-chip" data-filter="habits" aria-pressed="false">Habits</button>
+          <button type="button" class="filter-chip" data-filter="utilities" aria-pressed="false">Utilities</button>
+        </div>
+      </div>
+
+      <div class="catalog-meta-row">
+        <span id="visibleCount" class="lb-tabular" aria-live="polite">12 Applications Shown</span>
+        <span>Individual App Themes Preserved</span>
+      </div>
+    </section>
+
+    <section aria-label="Application gallery">
+      <div class="catalog-grid" id="appContainer">
+        <!-- CashTrack -->
+        <a href="cashtrack/cashtrack.html" class="app-card" data-categories="finance">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="cashtrack/logo.png" alt="CashTrack icon" /></div>
+                <span class="app-badge-pill app-badge-pill--new"><span class="lb-cat-dot dot-orange"></span>New · Finance</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">CashTrack</h2>
+              <p class="app-desc">AI-driven financial oversight leveraging the Spendr Framework for automated SMS synchronization.</p>
+              <div class="app-tags">
+                <span class="app-chip">Finance</span>
+                <span class="app-chip">SMS Sync</span>
+              </div>
             </div>
-        </div>
-    </nav>
-
-    <!-- Header Section -->
-    <header class="pt-32 pb-16 px-8 relative overflow-hidden">
-        <div class="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto text-center relative z-10 reveal">
-            <span class="label-md uppercase tracking-[0.3em] text-primary font-bold mb-6 block opacity-80">Ecosystem</span>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[1.1]">
-                Our <span class="text-transparent bg-clip-text bg-gradient-to-br from-primary to-tertiary">Applications</span>
-            </h1>
-            <p class="text-on-surface-variant text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-                A highly-curated collection of tools designed for precision, clarity, and digital focus.
-            </p>
-            
-            <!-- Search Bar -->
-            <div class="max-w-md mx-auto relative group">
-                <input type="text" id="appSearch" placeholder="Search by name or technical feature..." 
-                       class="w-full bg-surface-container/50 border border-outline-variant/15 rounded-2xl px-12 py-4 focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40">
-                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50 group-focus-within:text-primary transition-colors">search</span>
+            <div class="app-tile-foot">
+              <span>Spendr Theme</span>
+              <span>Launch App ↗</span>
             </div>
-            
-            <!-- Category Filter Chips -->
-            <div class="flex flex-wrap justify-center gap-3 mt-8 max-w-2xl mx-auto" id="filterContainer">
-                <button class="filter-chip active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border border-primary/20 bg-primary/10 text-primary transition-all hover:bg-primary/20" data-filter="all">All</button>
-                <button class="filter-chip px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border border-outline-variant/20 bg-surface-container/30 text-on-surface-variant transition-all hover:bg-surface-container/50 hover:text-white" data-filter="gaming">Gaming</button>
-                <button class="filter-chip px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border border-outline-variant/20 bg-surface-container/30 text-on-surface-variant transition-all hover:bg-surface-container/50 hover:text-white" data-filter="finance">Finance</button>
-                <button class="filter-chip px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border border-outline-variant/20 bg-surface-container/30 text-on-surface-variant transition-all hover:bg-surface-container/50 hover:text-white" data-filter="widgets">Widgets</button>
-                <button class="filter-chip px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border border-outline-variant/20 bg-surface-container/30 text-on-surface-variant transition-all hover:bg-surface-container/50 hover:text-white" data-filter="habits">Habits</button>
-                <button class="filter-chip px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border border-outline-variant/20 bg-surface-container/30 text-on-surface-variant transition-all hover:bg-surface-container/50 hover:text-white" data-filter="utilities">Utilities</button>
+          </article>
+        </a>
+
+        <!-- HabitTracker -->
+        <a href="habittracker/index.html" class="app-card" data-categories="habits">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="habittracker/logo.png" alt="HabitTracker icon" /></div>
+                <span class="app-badge-pill app-badge-pill--new"><span class="lb-cat-dot dot-emerald"></span>New · Habits</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">HabitTracker</h2>
+              <p class="app-desc">Master your routine with precision. Intelligent streaks, visual progress, and absolute privacy.</p>
+              <div class="app-tags">
+                <span class="app-chip">Habits</span>
+                <span class="app-chip">Private</span>
+              </div>
             </div>
+            <div class="app-tile-foot">
+              <span>Habit Flow Theme</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Unreel -->
+        <a href="unreel/unreel.html" class="app-card" data-categories="habits,utilities">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="unreel/logo.png" alt="Unreel icon" /></div>
+                <span class="app-badge-pill app-badge-pill--new"><span class="lb-cat-dot dot-purple"></span>New · KMP</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Unreel</h2>
+              <p class="app-desc">Know your scroll. Reclaim your time. 100% on-device short-video scroll tracking and limits with zero screen inspection.</p>
+              <div class="app-tags">
+                <span class="app-chip">Focus</span>
+                <span class="app-chip">Wellbeing</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>Unreel Theme</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Living Gallery -->
+        <a href="photo_widget/photo_widget.html" class="app-card" data-categories="widgets">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="photo_widget/photo_widget_logo.png" alt="Living Gallery icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-amber"></span>Widgets</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Living Gallery</h2>
+              <p class="app-desc">Dynamic photo widgets that transform your device into a cinematic digital canvas.</p>
+              <div class="app-tags">
+                <span class="app-chip">Widgets</span>
+                <span class="app-chip">Photos</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Serene Interval -->
+        <a href="serene_interval_countdown/serene_interval_countdown.html" class="app-card" data-categories="widgets,utilities">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="serene_interval_countdown/serene_logo.png" alt="Serene Interval icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-purple"></span>Timer</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Serene Interval</h2>
+              <p class="app-desc">Tranquil interval tracking and countdown widgets with a focus on mental clarity.</p>
+              <div class="app-tags">
+                <span class="app-chip">Timer</span>
+                <span class="app-chip">Widgets</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Game Turbo -->
+        <a href="game_turbo/game_turbo.html" class="app-card" data-categories="gaming">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="game_turbo/game_turbo_logo.png" alt="Game Turbo icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-rose"></span>Gaming</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Game Turbo</h2>
+              <p class="app-desc">Next-gen gaming optimization for Android. Eliminate latency and stabilize frame rates.</p>
+              <div class="app-tags">
+                <span class="app-chip">Gaming</span>
+                <span class="app-chip">Performance</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>Turbo Theme</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- FPS Meter -->
+        <a href="fps_meter/fps_meter.html" class="app-card" data-categories="gaming">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="fps_meter/fps_meter_app_logo.png" alt="FPS Meter icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-blue"></span>Gaming</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">FPS Meter</h2>
+              <p class="app-desc">Real-time performance monitoring and display for mobile gaming enthusiasts.</p>
+              <div class="app-tags">
+                <span class="app-chip">Gaming</span>
+                <span class="app-chip">Monitor</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Habit Flow -->
+        <a href="habittracker/index.html" class="app-card" data-categories="habits">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-emerald"></span>Habits</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Habit Flow</h2>
+              <p class="app-desc">Build and maintain life-changing habits through simple, consistent tracking.</p>
+              <div class="app-tags">
+                <span class="app-chip">Habits</span>
+                <span class="app-chip">Focus</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>Habit Flow Theme</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- GPS Speedometer -->
+        <a href="speedometer/speedometer.html" class="app-card" data-categories="utilities">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="speedometer/gps_speedometer_app_logo.png" alt="GPS Speedometer icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-blue"></span>Utilities</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">GPS Speedometer</h2>
+              <p class="app-desc">High-precision speed tracking with customizable analog and digital gauges.</p>
+              <div class="app-tags">
+                <span class="app-chip">GPS</span>
+                <span class="app-chip">Travel</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Expense Tracker -->
+        <a href="expense_tracker/expense_tracker.html" class="app-card" data-categories="finance">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="expense_tracker/expense_tracker_app_logo.png" alt="Expense Tracker icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-orange"></span>Finance</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Expense Tracker</h2>
+              <p class="app-desc">Sleek financial oversight to help you master your personal economy with ease.</p>
+              <div class="app-tags">
+                <span class="app-chip">Budget</span>
+                <span class="app-chip">Money</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Shizuku FPS Meter -->
+        <a href="shizuku_fps_meter/shizuku_fps_meter.html" class="app-card" data-categories="gaming,utilities">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="shizuku_fps_meter/shizuku_fps_meter_app_logo.png" alt="Shizuku FPS icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-blue"></span>Shizuku</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Shizuku FPS</h2>
+              <p class="app-desc">Advanced system performance monitoring powered by Shizuku integration.</p>
+              <div class="app-tags">
+                <span class="app-chip">Shizuku</span>
+                <span class="app-chip">FPS</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Shizuku Game Booster -->
+        <a href="shizuku_booster/shizuku_booster.html" class="app-card" data-categories="gaming">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="shizuku_booster/shizuku_game_booster_app_logo.png" alt="Shizuku Game Booster icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-rose"></span>Gaming</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Shizuku Game Booster</h2>
+              <p class="app-desc">Boost games, reduce lag, and use GFX tools for smooth gaming. Powered by Shizuku.</p>
+              <div class="app-tags">
+                <span class="app-chip">Shizuku</span>
+                <span class="app-chip">Gaming</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- Countdown Widget -->
+        <a href="countdownwid/countdownwidget.html" class="app-card" data-categories="widgets,utilities">
+          <article class="lb-panel lb-panel-interactive app-tile">
+            <div>
+              <div class="app-tile-top">
+                <div class="app-logo-box"><img src="countdownwid/countdown_app_logo.png" alt="Countdown Widget icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-amber"></span>Widgets</span>
+              </div>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Countdown Widget</h2>
+              <p class="app-desc">The essential tracker for your upcoming life events and milestones.</p>
+              <div class="app-tags">
+                <span class="app-chip">Countdown</span>
+                <span class="app-chip">Events</span>
+              </div>
+            </div>
+            <div class="app-tile-foot">
+              <span>App Page</span>
+              <span>Launch App ↗</span>
+            </div>
+          </article>
+        </a>
+
+        <div id="emptyState" class="lb-panel empty-state" hidden>
+          No applications matched your current search or filter.
         </div>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <!-- App Gallery Grid -->
-    <main class="max-w-7xl mx-auto px-8 pb-32 relative z-10">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="appContainer">
-            
-            <!-- App Card: CashTrack -->
-            <a href="cashtrack/cashtrack.html" class="app-card group reveal" data-categories="finance">
-                <div class="app-tile p-8 hover:border-[#FF8A6A]/40 transition-all duration-300 h-full flex flex-col glow-shadow border-[#FF8A6A]/20 bg-[#FF8A6A]/5">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 relative overflow-hidden">
-                        <img src="cashtrack/logo.png" alt="CashTrack" class="w-full h-full object-cover">
-                        <div class="absolute -top-2 -right-2 bg-[#FF8A6A] text-[#020617] text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-tighter">New</div>
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-[#FF8A6A] transition-colors">CashTrack</h3>
-                        <p class="text-on-surface-variant leading-relaxed">AI-driven financial oversight leveraging the Spendr Framework for automated SMS synchronization.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Finance</span>
-                            <span class="app-chip">SMS Sync</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-[#FF8A6A] font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-            
-            <!-- App Card: HabitTracker -->
-            <a href="habittracker/index.html" class="app-card group reveal" data-categories="habits">
-                <div class="app-tile p-8 hover:border-[#14B8A6]/40 transition-all duration-300 h-full flex flex-col glow-shadow border-[#14B8A6]/20 bg-[#14B8A6]/5">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 relative overflow-hidden">
-                        <img src="habittracker/logo.png" alt="HabitTracker" class="w-full h-full object-cover">
-                        <div class="absolute -top-2 -right-2 bg-[#14B8A6] text-[#020617] text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-tighter">New</div>
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-[#14B8A6] transition-colors">HabitTracker</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Master your routine with precision. Intelligent streaks, visual progress, and absolute privacy.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Habits</span>
-                            <span class="app-chip">Private</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-[#14B8A6] font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
+  <footer class="lb-footer">
+    <div class="lb-footer-inner">
+      <div class="lb-footer-meta">© 2026 Lean Bytes Ecosystem</div>
+      <div class="lb-footer-links">
+        <a href="../index.html">Overview</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="../about.html">About</a>
+        <a href="https://x.com/leanbytes0" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+      </div>
+    </div>
+  </footer>
 
-            <!-- App Card: Unreel -->
-            <a href="unreel/unreel.html" class="app-card group reveal" data-categories="habits,utilities">
-                <div class="app-tile p-8 hover:border-[#6366F1]/40 transition-all duration-300 h-full flex flex-col glow-shadow border-[#6366F1]/20 bg-[#6366F1]/5">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 relative overflow-hidden">
-                        <img src="unreel/logo.png" alt="Unreel" class="w-full h-full object-cover">
-                        <div class="absolute -top-2 -right-2 bg-[#6366F1] text-white text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-tighter">New</div>
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-[#6366F1] transition-colors">Unreel</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Know your scroll. Reclaim your time. 100% on-device short-video scroll tracking and limits with zero screen inspection.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip" style="border-color: rgba(99, 102, 241, 0.3); background: rgba(99, 102, 241, 0.1); color: #A5B4FC;">Focus</span>
-                            <span class="app-chip" style="border-color: rgba(6, 182, 212, 0.3); background: rgba(6, 182, 212, 0.1); color: #67E8F9;">Wellbeing</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-[#6366F1] font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-            
-            <!-- App Card 1: Living Gallery -->
-            <a href="photo_widget/photo_widget.html" class="app-card group reveal" data-categories="widgets">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="photo_widget/photo_widget_logo.png" alt="Living Gallery" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">Living Gallery</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Dynamic photo widgets that transform your device into a cinematic digital canvas.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Widgets</span>
-                            <span class="app-chip">Photos</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
+  <script>
+    (() => {
+      const searchInput = document.getElementById('appSearch');
+      const appCards = Array.from(document.querySelectorAll('.app-card'));
+      const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+      const visibleCountEl = document.getElementById('visibleCount');
+      const emptyStateEl = document.getElementById('emptyState');
+      let currentFilter = 'all';
 
-            <!-- App Card 2: Serene Interval -->
-            <a href="serene_interval_countdown/serene_interval_countdown.html" class="app-card group reveal" data-categories="widgets,utilities">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="serene_interval_countdown/serene_logo.png" alt="Serene Interval" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">Serene Interval</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Tranquil interval tracking and countdown widgets with a focus on mental clarity.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Timer</span>
-                            <span class="app-chip">Widgets</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
+      function updateGallery() {
+        const term = searchInput.value.trim().toLowerCase();
+        let shown = 0;
 
-                        <!-- App Card 3: Game Turbo -->
-            <a href="game_turbo/game_turbo.html" class="app-card group reveal" data-categories="gaming">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow border-[#FF3B30]/20 bg-[#FF3B30]/5">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="game_turbo/game_turbo_logo.png" alt="Game Turbo" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-[#FF3B30] transition-colors">Game Turbo</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Next-gen gaming optimization for Android. Eliminate latency and stabilize frame rates.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Gaming</span>
-                            <span class="app-chip">Performance</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-[#FF3B30] font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
+        appCards.forEach((card) => {
+          const title = card.querySelector('h2').textContent.toLowerCase();
+          const desc = card.querySelector('p').textContent.toLowerCase();
+          const tags = Array.from(card.querySelectorAll('.app-chip')).map((c) => c.textContent.toLowerCase()).join(' ');
+          const categories = (card.getAttribute('data-categories') || '').split(',');
 
-            <!-- App Card 4: FPS Meter -->
-            <a href="fps_meter/fps_meter.html" class="app-card group reveal" data-categories="gaming">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="fps_meter/fps_meter_app_logo.png" alt="FPS Meter" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">FPS Meter</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Real-time performance monitoring and display for mobile gaming enthusiasts.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Gaming</span>
-                            <span class="app-chip">Monitor</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
+          const matchesSearch = !term || title.includes(term) || desc.includes(term) || tags.includes(term);
+          const matchesFilter = currentFilter === 'all' || categories.includes(currentFilter);
 
-            <!-- App Card 5: Habit Flow -->
-            <a href="habittracker/index.html" class="app-card group reveal" data-categories="habits">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">Habit Flow</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Build and maintain life-changing habits through simple, consistent tracking.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Habits</span>
-                            <span class="app-chip">Focus</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- App Card 6: GPS Speedometer -->
-            <a href="speedometer/speedometer.html" class="app-card group reveal" data-categories="utilities">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="speedometer/gps_speedometer_app_logo.png" alt="GPS Speedometer" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">GPS Speedometer</h3>
-                        <p class="text-on-surface-variant leading-relaxed">High-precision speed tracking with customizable analog and digital gauges.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">GPS</span>
-                            <span class="app-chip">Travel</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- App Card 7: Expense Tracker -->
-            <a href="expense_tracker/expense_tracker.html" class="app-card group reveal" data-categories="finance">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="expense_tracker/expense_tracker_app_logo.png" alt="Expense Tracker" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">Expense Tracker</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Sleek financial oversight to help you master your personal economy with ease.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Budget</span>
-                            <span class="app-chip">Money</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-
-
-
-            <!-- App Card 9: Shizuku FPS Meter -->
-            <a href="shizuku_fps_meter/shizuku_fps_meter.html" class="app-card group reveal" data-categories="gaming,utilities">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="shizuku_fps_meter/shizuku_fps_meter_app_logo.png" alt="Shizuku FPS" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">Shizuku FPS</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Advanced system performance monitoring powered by Shizuku integration.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Shizuku</span>
-                            <span class="app-chip">FPS</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- App Card: Shizuku Game Booster -->
-            <a href="shizuku_booster/shizuku_booster.html" class="app-card group reveal" data-categories="gaming">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="shizuku_booster/shizuku_game_booster_app_logo.png" alt="Shizuku Game Booster" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">Shizuku Game Booster</h3>
-                        <p class="text-on-surface-variant leading-relaxed">Boost games, reduce lag, and use GFX tools for smooth gaming. Powered by Shizuku.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Shizuku</span>
-                            <span class="app-chip">Gaming</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-
-            
-
-            <!-- App Card 10: Countdown Widget -->
-            <a href="countdownwid/countdownwidget.html" class="app-card group reveal" data-categories="widgets,utilities">
-                <div class="app-tile p-8 hover:border-primary/30 transition-all duration-300 h-full flex flex-col glow-shadow">
-                    <div class="app-logo w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                        <img src="countdownwid/countdown_app_logo.png" alt="Countdown Widget" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-grow">
-                        <h3 class="text-2xl font-bold mb-3 tracking-tight group-hover:text-primary transition-colors">Countdown Widget</h3>
-                        <p class="text-on-surface-variant leading-relaxed">The essential tracker for your upcoming life events and milestones.</p>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <span class="app-chip">Countdown</span>
-                            <span class="app-chip">Events</span>
-                        </div>
-                    </div>
-                    <div class="app-action mt-8 flex items-center text-primary font-bold gap-2 text-sm uppercase tracking-widest">
-                        Launch App <span class="material-symbols-outlined !text-sm">arrow_forward</span>
-                    </div>
-                </div>
-            </a>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="py-12 border-t border-outline-variant/10 text-center">
-        <div class="flex flex-col items-center gap-2">
-          <img src="../assets/brand-logo.svg" alt="Lean Bytes Logo" class="w-6 h-6 opacity-50">
-          <p class="text-on-surface-variant/50 text-sm tracking-widest uppercase">© 2026 Lean Bytes Ecosystem</p>
-        </div>
-    </footer>
-
-    <script>
-        // Search & Filter functionality
-        const searchInput = document.getElementById('appSearch');
-        const appCards = document.querySelectorAll('.app-card');
-        const filterChips = document.querySelectorAll('.filter-chip');
-        let currentFilter = 'all';
-        
-        function updateGallery() {
-            const term = searchInput.value.toLowerCase();
-            appCards.forEach(card => {
-                const title = card.querySelector('h3').textContent.toLowerCase();
-                const desc = card.querySelector('p').textContent.toLowerCase();
-                const categoriesAttr = card.getAttribute('data-categories') || '';
-                const categories = categoriesAttr.split(',');
-                
-                const matchesSearch = title.includes(term) || desc.includes(term);
-                const matchesFilter = currentFilter === 'all' || categories.includes(currentFilter);
-                
-                if (matchesSearch && matchesFilter) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-        
-        searchInput.addEventListener('input', updateGallery);
-        
-        filterChips.forEach(chip => {
-            chip.addEventListener('click', (e) => {
-                filterChips.forEach(c => {
-                    c.classList.remove('active', 'border-primary/20', 'bg-primary/10', 'text-primary');
-                    c.classList.add('border-outline-variant/20', 'bg-surface-container/30', 'text-on-surface-variant');
-                });
-                
-                chip.classList.remove('border-outline-variant/20', 'bg-surface-container/30', 'text-on-surface-variant');
-                chip.classList.add('active', 'border-primary/20', 'bg-primary/10', 'text-primary');
-                
-                currentFilter = chip.getAttribute('data-filter');
-                updateGallery();
-            });
+          const visible = matchesSearch && matchesFilter;
+          card.hidden = !visible;
+          if (visible) shown++;
         });
 
-        // Reveal animations on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        visibleCountEl.textContent = `${shown} ${shown === 1 ? 'Application' : 'Applications'} Shown`;
+        emptyStateEl.hidden = shown > 0;
+      }
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+      searchInput.addEventListener('input', updateGallery);
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          filterChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+          currentFilter = chip.getAttribute('data-filter');
+          updateGallery();
+        });
+      });
+
+      updateGallery();
+    })();
+  </script>
 </body>
 </html>

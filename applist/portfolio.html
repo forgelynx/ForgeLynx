@@ -1,303 +1,467 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Lean Bytes Portfolio | Technical Transparency</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="../assets/brand-logo.svg">
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-primary": "#00594f",
-                        "background": "#070e1c",
-                        "surface-container": "#11192a",
-                        "on-surface": "#e2e8fc",
-                        "primary": "#6af2de",
-                        "on-surface-variant": "#a4abbe",
-                        "outline-variant": "#414858",
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #070e1c; color: #e2e8fc; }
-        .glass { backdrop-filter: blur(24px); background-color: rgba(33, 44, 66, 0.4); }
-        .permission-pill { 
-            display: inline-flex;
-            align-items: center;
-            border-radius: 999px;
-            border: 1px solid rgba(106, 242, 222, 0.2);
-            background: rgba(106, 242, 222, 0.05);
-            color: #6af2de;
-            padding: 0.25rem 0.75rem;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Lean Bytes Technical Transparency</title>
+  <meta name="description" content="Technical breakdown of Lean Bytes applications: architecture, requested Android/iOS permissions, and on-device data compliance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/brand-logo.svg" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <style>
+    .portfolio-header {
+      padding-block: clamp(7.5rem, 10vw, 9rem) 3rem;
+    }
 
-        @media (max-width: 768px) {
-            nav > div {
-                padding: 1rem !important;
-            }
+    .portfolio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-bottom: 5rem;
+    }
 
-            nav a {
-                font-size: 0.72rem !important;
-                letter-spacing: 0.12em !important;
-            }
+    .dossier-card {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
 
-            nav .text-2xl {
-                font-size: 1.25rem !important;
-            }
+    @media (max-width: 768px) {
+      .dossier-card {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
 
-            main {
-                padding-left: 1rem !important;
-                padding-right: 1rem !important;
-            }
-        }
-    </style>
+    .dossier-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 768px) {
+      .dossier-icon {
+        width: 76px;
+        height: 76px;
+        border-radius: 16px;
+      }
+    }
+
+    .dossier-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dossier-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .dossier-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .dossier-summary {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 68ch;
+      margin: 0 0 1.75rem;
+    }
+
+    .dossier-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .dossier-spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dossier-spec-box {
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .dossier-spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .dossier-feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .dossier-feature-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+
+    .dossier-feature-list li::before {
+      content: "→";
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    .dossier-compliance-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .dossier-compliance-text code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-emerald);
+    }
+
+    .permission-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .permission-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-inline-end: 0.35rem;
+    }
+
+    .permission-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(44, 230, 142, 0.22);
+      background: rgba(44, 230, 142, 0.06);
+      color: var(--accent-emerald);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+  </style>
 </head>
+<body class="lb-site">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="lb-bg-grid" aria-hidden="true"></div>
+  <div class="lb-ambient-glow" aria-hidden="true"></div>
 
-<body class="selection:bg-primary/30 selection:text-white">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../index.html">
+        <span class="site-logo-mark" aria-hidden="true">
+          <img src="../assets/brand-logo.svg" alt="" />
+        </span>
+        <span>Lean Bytes</span>
+      </a>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-slate-950/40 backdrop-blur-md border-b border-slate-800/20">
-        <div class="flex justify-between items-center px-12 py-5 w-full">
-            <a href="../index.html" class="flex items-center gap-3 group">
-              <img src="../assets/brand-logo.svg" alt="Lean Bytes Logo" class="w-10 h-10 group-hover:scale-110 transition-transform duration-300">
-              <span class="text-2xl font-extrabold tracking-tighter text-slate-100 italic">Lean Bytes</span>
-            </a>
-            <div class="flex items-center md:space-x-10 space-x-4">
-                <a class="text-slate-400 hover:text-teal-400 transition-colors font-medium text-sm uppercase tracking-widest" href="apps.html">Catalog</a>
-                <a class="text-primary font-medium text-sm uppercase tracking-widest border-b-2 border-primary pb-1" href="portfolio.html">Portfolio</a>
-                <a class="text-slate-400 hover:text-teal-400 transition-colors font-medium text-sm uppercase tracking-widest" href="../about.html">About</a>
-            </div>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-menu">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="apps.html">Catalog</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-link-muted" href="../about.html#contact">Contact</a>
+        <a class="btn-primary-light btn-compact" href="apps.html">
+          <span>Catalog</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-button" type="button" popovertarget="mobile-nav" aria-controls="mobile-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="mobile-nav-popover" popover="auto">
+    <ul class="mobile-nav-list">
+      <li><a href="../index.html">Overview <span class="lb-mono">00</span></a></li>
+      <li><a href="apps.html">App Catalog <span class="lb-mono">12</span></a></li>
+      <li><a href="portfolio.html" aria-current="page">Technical Portfolio <span class="lb-mono">DOC</span></a></li>
+      <li><a href="../about.html">About &amp; Contact <span class="lb-mono">MS</span></a></li>
+    </ul>
+  </div>
+
+  <main id="main-content" class="lb-container">
+    <header class="portfolio-header">
+      <div class="lb-eyebrow" style="margin-bottom: 1.15rem;">
+        <span class="lb-status-dot" aria-hidden="true"></span>
+        <span>Transparency First · Technical Dossier</span>
+      </div>
+      <h1 class="lb-display">
+        Detailed portfolio,
+        <span class="lb-muted-line">permissions &amp; privacy.</span>
+      </h1>
+      <p class="lb-lead" style="margin-top: 1.25rem;">
+        An engineering-level breakdown of core capabilities, local storage guarantees, and every permission requested across our flagship applications.
+      </p>
+    </header>
+
+    <div class="portfolio-list">
+      <!-- CashTrack -->
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal is-visible">
+        <div class="dossier-icon">
+          <img src="cashtrack/logo.png" alt="CashTrack icon" />
         </div>
-    </nav>
+        <div>
+          <div class="dossier-head">
+            <h2 class="dossier-title">CashTrack</h2>
+            <span class="lb-stat-pill"><span class="lb-cat-dot dot-orange" aria-hidden="true"></span>Design System: Spendr</span>
+          </div>
+          <p class="dossier-summary">
+            AI-driven financial oversight leveraging the Spendr Design Framework. High-precision transaction tracking with automated SMS synchronization and Gemini Pro integration.
+          </p>
 
-    <main class="pt-32 pb-32 px-8">
-        <div class="max-w-6xl mx-auto">
-            <header class="mb-20 text-center reveal">
-                <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-4 block">Transparency First</span>
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6">Detailed Portfolio</h1>
-                <p class="text-on-surface-variant text-xl max-w-2xl mx-auto leading-relaxed">
-                    A deep dive into our application ecosystem, focusing on features, required permissions, and data privacy.
-                </p>
-            </header>
-
-            <!-- Portfolio List -->
-            <div class="space-y-12">
-                
-                <!-- CashTrack (Spendr) -->
-                <section class="glass p-8 md:p-12 rounded-[20px] border border-outline-variant/10 hover:border-[#FF8A6A]/30 transition-all duration-500 group reveal">
-                    <div class="flex flex-col md:flex-row gap-12">
-                        <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0">
-                            <img src="cashtrack/logo.png" alt="CashTrack" class="rounded-3xl shadow-2xl group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-4 mb-4">
-                                <h2 class="text-3xl md:text-4xl font-bold tracking-tight">CashTrack</h2>
-                                <span class="px-3 py-1 rounded-full bg-[#FF8A6A] text-[#020617] text-[10px] font-black uppercase tracking-tighter">Design System: Spendr</span>
-                            </div>
-                            <p class="text-on-surface-variant text-lg mb-8 leading-relaxed max-w-3xl">
-                                AI-driven financial oversight leveraging the Spendr Design Framework. High-precision transaction tracking with automated SMS synchronization and Gemini Pro integration.
-                            </p>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                                <div>
-                                    <h3 class="text-sm font-bold text-[#FF8A6A] uppercase tracking-widest mb-4">Core Features</h3>
-                                    <ul class="space-y-2 text-sm text-on-surface/80">
-                                        <li class="flex items-center gap-2"><span class="text-[#FF8A6A]">✦</span> Automated SMS Data Extraction</li>
-                                        <li class="flex items-center gap-2"><span class="text-[#FF8A6A]">✦</span> AI Spending Advice (Gemini Pro)</li>
-                                        <li class="flex items-center gap-2"><span class="text-[#FF8A6A]">✦</span> Biometric Secure Vault</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-[#FF8A6A] uppercase tracking-widest mb-4">Data Compliance</h3>
-                                    <p class="text-sm text-on-surface/80 leading-relaxed">
-                                        Encrypted Room DB storage. Local-first architecture ensures that financial records and transaction metadata never leave the application sandbox.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2 mb-10">
-                                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mr-2">Permissions:</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#FF8A6A]/20 bg-[#FF8A6A]/5 text-[#FF8A6A]">RECEIVE_SMS</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#FF8A6A]/20 bg-[#FF8A6A]/5 text-[#FF8A6A]">READ_SMS</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#FF8A6A]/20 bg-[#FF8A6A]/5 text-[#FF8A6A]">RECORD_AUDIO</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#FF8A6A]/20 bg-[#FF8A6A]/5 text-[#FF8A6A]">USE_BIOMETRIC</span>
-                            </div>
-
-                            <a href="cashtrack/cashtrack.html" class="inline-flex items-center gap-3 text-[#FF8A6A] font-bold hover:gap-5 transition-all">
-                                View Technical Landing Page <span class="material-symbols-outlined">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Unreel -->
-                <section class="glass p-8 md:p-12 rounded-[20px] border border-outline-variant/10 hover:border-[#6366F1]/30 transition-all duration-500 group reveal">
-                    <div class="flex flex-col md:flex-row gap-12">
-                        <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0">
-                            <img src="unreel/logo.png" alt="Unreel" class="rounded-3xl shadow-2xl group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex flex-wrap items-center gap-4 mb-4">
-                                <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Unreel</h2>
-                                <span class="px-3 py-1 rounded-full bg-[#6366F1] text-white text-[10px] font-black uppercase tracking-tighter">Architecture: Clean KMP</span>
-                            </div>
-                            <p class="text-on-surface-variant text-lg mb-8 leading-relaxed max-w-3xl">
-                                High-performance cross-platform application (Kotlin Multiplatform + Compose / SwiftUI) that tracks, counts, and limits short-video scrolling with 100% on-device privacy.
-                            </p>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                                <div>
-                                    <h3 class="text-sm font-bold text-[#6366F1] uppercase tracking-widest mb-4">Core Features</h3>
-                                    <ul class="space-y-2 text-sm text-on-surface/80">
-                                        <li class="flex items-center gap-2"><span class="text-[#6366F1]">✦</span> Exact Scroll Detection (Android) & Screen Time Ticks (iOS)</li>
-                                        <li class="flex items-center gap-2"><span class="text-[#6366F1]">✦</span> Dynamic Friction Shields & Nudge Overlays</li>
-                                        <li class="flex items-center gap-2"><span class="text-[#6366F1]">✦</span> Home Screen Glance & WidgetKit / Live Activities</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-[#6366F1] uppercase tracking-widest mb-4">Data Compliance</h3>
-                                    <p class="text-sm text-on-surface/80 leading-relaxed">
-                                        100% on-device SQLite via SQLDelight. Zero text, caption, or video inspection (<code class="text-xs text-[#06B6D4]">canRetrieveWindowContent="false"</code>). Zero telemetry leaks.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2 mb-10">
-                                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mr-2">Permissions:</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#6366F1]/20 bg-[#6366F1]/5 text-[#A5B4FC]">BIND_ACCESSIBILITY_SERVICE</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#6366F1]/20 bg-[#6366F1]/5 text-[#A5B4FC]">SYSTEM_ALERT_WINDOW</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#6366F1]/20 bg-[#6366F1]/5 text-[#A5B4FC]">PACKAGE_USAGE_STATS</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#6366F1]/20 bg-[#6366F1]/5 text-[#A5B4FC]">FOREGROUND_SERVICE</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#06B6D4]/20 bg-[#06B6D4]/5 text-[#67E8F9]">FamilyControls</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter uppercase border border-[#06B6D4]/20 bg-[#06B6D4]/5 text-[#67E8F9]">DeviceActivity</span>
-                            </div>
-
-                            <a href="unreel/unreel.html" class="inline-flex items-center gap-3 text-[#6366F1] font-bold hover:gap-5 transition-all">
-                                View Technical Landing Page <span class="material-symbols-outlined">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Living Gallery -->
-                <section class="glass p-8 md:p-12 rounded-[20px] border border-outline-variant/10 hover:border-primary/30 transition-all duration-500 group reveal">
-                    <div class="flex flex-col md:flex-row gap-12">
-                        <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 rounded-3xl overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 border border-primary/10">
-                            <img src="photo_widget/photo_widget_logo.png" alt="Living Gallery" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex-grow">
-                            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Living Gallery</h2>
-                            <p class="text-on-surface-variant text-lg mb-8 leading-relaxed max-w-3xl">
-                                Dynamic photo widgets that transform your device into a cinematic digital canvas. Supports Material You and custom geometric shapes.
-                            </p>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                                <div>
-                                    <h3 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Core Features</h3>
-                                    <ul class="space-y-2 text-sm text-on-surface/80">
-                                        <li class="flex items-center gap-2"><span class="text-primary">✦</span> Millisecond-precise Photo Rotations</li>
-                                        <li class="flex items-center gap-2"><span class="text-primary">✦</span> Artistic Geometric Shape Masking</li>
-                                        <li class="flex items-center gap-2"><span class="text-primary">✦</span> Dynamic Material You Themes</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Data Handling</h3>
-                                    <p class="text-sm text-on-surface/80 leading-relaxed">
-                                        100% Local experience. No network permissions requested. Photos are read directly from local storage with minimal caching.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2 mb-10">
-                                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mr-2">Permissions:</span>
-                                <span class="permission-pill">READ_MEDIA_IMAGES</span>
-                                <span class="permission-pill">SCHEDULE_EXACT_ALARM</span>
-                            </div>
-
-                            <a href="photo_widget/photo_widget.html" class="inline-flex items-center gap-3 text-primary font-bold hover:gap-5 transition-all">
-                                View Technical Landing Page <span class="material-symbols-outlined">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Habit Flow -->
-                <section class="glass p-8 md:p-12 rounded-[20px] border border-outline-variant/10 hover:border-primary/30 transition-all duration-500 group reveal">
-                    <div class="flex flex-col md:flex-row gap-12">
-                        <div class="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 rounded-3xl overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 border border-primary/10">
-                            <img src="habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex-grow">
-                            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Habit Flow</h2>
-                            <p class="text-on-surface-variant text-lg mb-8 leading-relaxed max-w-3xl">
-                                Build life-changing habits with zero-knowledge tracking and biometric-first authentication.
-                            </p>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                                <div>
-                                    <h3 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Core Features</h3>
-                                    <ul class="space-y-2 text-sm text-on-surface/80">
-                                        <li class="flex items-center gap-2"><span class="text-primary">✦</span> Cross-device Cloud Sync</li>
-                                        <li class="flex items-center gap-2"><span class="text-primary">✦</span> Biometric App Locking</li>
-                                        <li class="flex items-center gap-2"><span class="text-primary">✦</span> Interactive Habit Widgets</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Data Handling</h3>
-                                    <p class="text-sm text-on-surface/80 leading-relaxed">
-                                        Optional Google Cloud Sync. Uses Firebase Authentication. Local data is encrypted when Biometric Lock is enabled.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2 mb-10">
-                                <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mr-2">Permissions:</span>
-                                <span class="permission-pill">USE_BIOMETRIC</span>
-                                <span class="permission-pill">INTERNET</span>
-                                <span class="permission-pill">POST_NOTIFICATIONS</span>
-                            </div>
-
-                            <a href="habittracker/index.html" class="inline-flex items-center gap-3 text-primary font-bold hover:gap-5 transition-all">
-                                View Technical Landing Page <span class="material-symbols-outlined">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- More apps can be added here following the same template -->
-
+          <div class="dossier-spec-grid">
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">01 / Core Features</span>
+              <ul class="dossier-feature-list">
+                <li>Automated SMS Data Extraction</li>
+                <li>AI Spending Advice (Gemini Pro)</li>
+                <li>Biometric Secure Vault</li>
+              </ul>
             </div>
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">02 / Data Compliance</span>
+              <p class="dossier-compliance-text">
+                Encrypted Room DB storage. Local-first architecture ensures that financial records and transaction metadata never leave the application sandbox.
+              </p>
+            </div>
+          </div>
 
-            <footer class="mt-32 flex flex-col items-center gap-4 text-on-surface-variant/40 text-xs uppercase tracking-[0.5em]">
-                <img src="../assets/brand-logo.svg" alt="Lean Bytes Logo" class="w-6 h-6 opacity-30">
-                <span>&copy; 2026 Lean Bytes &bull; Engineering Excellence</span>
-            </footer>
+          <div class="permission-row">
+            <span class="permission-label">Permissions:</span>
+            <span class="permission-pill">RECEIVE_SMS</span>
+            <span class="permission-pill">READ_SMS</span>
+            <span class="permission-pill">RECORD_AUDIO</span>
+            <span class="permission-pill">USE_BIOMETRIC</span>
+          </div>
+
+          <a href="cashtrack/cashtrack.html" class="btn-secondary-dark btn-compact">
+            <span>View CashTrack page</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
-    </main>
-    <script>
-        // Reveal animations on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      </section>
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+      <!-- Unreel -->
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal">
+        <div class="dossier-icon">
+          <img src="unreel/logo.png" alt="Unreel icon" />
+        </div>
+        <div>
+          <div class="dossier-head">
+            <h2 class="dossier-title">Unreel</h2>
+            <span class="lb-stat-pill"><span class="lb-cat-dot dot-purple" aria-hidden="true"></span>Architecture: Clean KMP</span>
+          </div>
+          <p class="dossier-summary">
+            High-performance cross-platform application (Kotlin Multiplatform + Compose / SwiftUI) that tracks, counts, and limits short-video scrolling with 100% on-device privacy.
+          </p>
+
+          <div class="dossier-spec-grid">
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">01 / Core Features</span>
+              <ul class="dossier-feature-list">
+                <li>Exact Scroll Detection (Android) &amp; Screen Time Ticks (iOS)</li>
+                <li>Dynamic Friction Shields &amp; Nudge Overlays</li>
+                <li>Home Screen Glance &amp; WidgetKit / Live Activities</li>
+              </ul>
+            </div>
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">02 / Data Compliance</span>
+              <p class="dossier-compliance-text">
+                100% on-device SQLite via SQLDelight. Zero text, caption, or video inspection (<code>canRetrieveWindowContent="false"</code>). Zero telemetry leaks.
+              </p>
+            </div>
+          </div>
+
+          <div class="permission-row">
+            <span class="permission-label">Permissions:</span>
+            <span class="permission-pill">BIND_ACCESSIBILITY_SERVICE</span>
+            <span class="permission-pill">SYSTEM_ALERT_WINDOW</span>
+            <span class="permission-pill">PACKAGE_USAGE_STATS</span>
+            <span class="permission-pill">FOREGROUND_SERVICE</span>
+            <span class="permission-pill">FamilyControls</span>
+            <span class="permission-pill">DeviceActivity</span>
+          </div>
+
+          <a href="unreel/unreel.html" class="btn-secondary-dark btn-compact">
+            <span>View Unreel page</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Living Gallery -->
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal">
+        <div class="dossier-icon">
+          <img src="photo_widget/photo_widget_logo.png" alt="Living Gallery icon" />
+        </div>
+        <div>
+          <div class="dossier-head">
+            <h2 class="dossier-title">Living Gallery</h2>
+            <span class="lb-stat-pill"><span class="lb-cat-dot dot-amber" aria-hidden="true"></span>Material You Widgets</span>
+          </div>
+          <p class="dossier-summary">
+            Dynamic photo widgets that transform your device into a cinematic digital canvas. Supports Material You and custom geometric shapes.
+          </p>
+
+          <div class="dossier-spec-grid">
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">01 / Core Features</span>
+              <ul class="dossier-feature-list">
+                <li>Millisecond-precise Photo Rotations</li>
+                <li>Artistic Geometric Shape Masking</li>
+                <li>Dynamic Material You Themes</li>
+              </ul>
+            </div>
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">02 / Data Handling</span>
+              <p class="dossier-compliance-text">
+                100% Local experience. No network permissions requested. Photos are read directly from local storage with minimal caching.
+              </p>
+            </div>
+          </div>
+
+          <div class="permission-row">
+            <span class="permission-label">Permissions:</span>
+            <span class="permission-pill">READ_MEDIA_IMAGES</span>
+            <span class="permission-pill">SCHEDULE_EXACT_ALARM</span>
+          </div>
+
+          <a href="photo_widget/photo_widget.html" class="btn-secondary-dark btn-compact">
+            <span>View Living Gallery page</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Habit Flow -->
+      <section class="lb-panel lb-panel-interactive dossier-card lb-reveal">
+        <div class="dossier-icon">
+          <img src="habit_tracker/habit_tracker_app_logo.png" alt="Habit Flow icon" />
+        </div>
+        <div>
+          <div class="dossier-head">
+            <h2 class="dossier-title">Habit Flow</h2>
+            <span class="lb-stat-pill"><span class="lb-cat-dot dot-emerald" aria-hidden="true"></span>Zero-Knowledge Tracking</span>
+          </div>
+          <p class="dossier-summary">
+            Build life-changing habits with zero-knowledge tracking and biometric-first authentication.
+          </p>
+
+          <div class="dossier-spec-grid">
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">01 / Core Features</span>
+              <ul class="dossier-feature-list">
+                <li>Cross-device Cloud Sync</li>
+                <li>Biometric App Locking</li>
+                <li>Interactive Habit Widgets</li>
+              </ul>
+            </div>
+            <div class="dossier-spec-box">
+              <span class="dossier-spec-label">02 / Data Handling</span>
+              <p class="dossier-compliance-text">
+                Optional Google Cloud Sync. Uses Firebase Authentication. Local data is encrypted when Biometric Lock is enabled.
+              </p>
+            </div>
+          </div>
+
+          <div class="permission-row">
+            <span class="permission-label">Permissions:</span>
+            <span class="permission-pill">USE_BIOMETRIC</span>
+            <span class="permission-pill">INTERNET</span>
+            <span class="permission-pill">POST_NOTIFICATIONS</span>
+          </div>
+
+          <a href="habittracker/index.html" class="btn-secondary-dark btn-compact">
+            <span>View Habit Flow page</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="lb-footer">
+    <div class="lb-footer-inner">
+      <div class="lb-footer-meta">© 2026 Lean Bytes · Engineering Transparency</div>
+      <div class="lb-footer-links">
+        <a href="../index.html">Overview</a>
+        <a href="apps.html">Catalog</a>
+        <a href="../about.html">About</a>
+        <a href="https://x.com/leanbytes0" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reveals = document.querySelectorAll('.lb-reveal:not(.is-visible)');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+      reveals.forEach((el) => io.observe(el));
+    })();
+  </script>
 </body>
 </html>
