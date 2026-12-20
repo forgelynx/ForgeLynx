@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="logo.png" type="image/png">
-    <title>Habit Flow - Terms of Service</title>
+    <title>Habit Flow - Terms &amp; Conditions</title>
     <style>
         * {
             margin: 0;
@@ -94,6 +94,30 @@
             font-size: 14px;
         }
 
+        .pkg-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(20, 184, 166, 0.35);
+            background: rgba(20, 184, 166, 0.1);
+            color: #14B8A6;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
         .back-link {
             display: inline-flex;
             align-items: center;
@@ -101,25 +125,44 @@
             color: #14B8A6;
             text-decoration: none;
             font-weight: 600;
-            margin-bottom: 32px;
+        }
+
+        .doc-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(20, 184, 166, 0.25);
+            background: rgba(17, 25, 42, 0.7);
+        }
+
+        .doc-link:hover {
+            color: #FFFFFF;
+            border-color: #14B8A6;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="index.html" class="back-link">← Back to App</a>
+        <div class="top-nav">
+            <a href="index.html" class="back-link">← Back to Habit Flow</a>
+            <a href="pp.html" class="doc-link">Privacy Policy</a>
+        </div>
         
         <header>
             <div class="logo">Habit Flow</div>
-            <p class="subtitle">Terms of Service</p>
+            <p class="subtitle">Terms &amp; Conditions</p>
+            <span class="pkg-badge">com.bytes.habittracker</span>
         </header>
 
         <section class="section">
-            <p style="font-style: italic; margin-bottom: 32px;">Last Updated: May 1, 2026</p>
+            <p style="font-style: italic; margin-bottom: 32px;">Last Updated: December 20, 2026</p>
             
             <h2>1. Acceptance of Terms</h2>
             <p>
-                By downloading, installing, or using Habit Flow, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.
+                By downloading, installing, or using Habit Flow (package ID <code>com.bytes.habittracker</code>), you agree to be bound by these Terms &amp; Conditions. These terms apply solely to Habit Flow and are separate from the terms for other Lean Bytes apps such as Finny (<code>bytes.habit.tracker</code>). If you do not agree to these terms, please do not use the application.
             </p>
 
             <h2>2. Use of Service</h2>
@@ -141,9 +184,9 @@
                 <strong>Cancellations:</strong> You can cancel your subscription at any time through your Google Play Store or Apple App Store settings. Cancellations apply to the next billing cycle; no refunds are provided for the current period.
             </p>
 
-            <h2>4. Third-Party Services</h2>
+            <h2>4. Third-Party Services &amp; Privacy</h2>
             <p>
-                The application utilizes third-party services including <strong>Supabase</strong> for data synchronization and <strong>Firebase</strong> for analytics and crash reporting. By using these features, you acknowledge and agree to the respective terms of these service providers.
+                The application utilizes third-party services including <strong>Supabase</strong> for authentication and data synchronization, <strong>Firebase</strong> for analytics and crash reporting, <strong>Google AdMob</strong> for ads on the free tier, and <strong>Superwall</strong> for subscription paywall flows. By using these features, you acknowledge and agree to the respective terms of these service providers and our <a href="pp.html" style="color: #14B8A6;">Privacy Policy</a>.
             </p>
 
             <h2>5. Intellectual Property</h2>
@@ -173,7 +216,7 @@
         </section>
 
         <div class="footer">
-            &copy; 2026 Lean Bytes. All rights reserved.
+            &copy; 2026 Lean Bytes &bull; Habit Flow (com.bytes.habittracker). All rights reserved.
         </div>
     </div>
 </body>

@@ -160,6 +160,33 @@
       overflow-wrap: anywhere;
     }
 
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .dossier-legal-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .dossier-legal-links a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .dossier-legal-links a:hover {
+      color: var(--accent-emerald);
+    }
+
     @media (max-width: 640px) {
       .dossier-card {
         padding: 1.25rem;
@@ -398,10 +425,17 @@
             <span class="permission-pill">VIBRATE</span>
           </div>
 
-          <a href="finny/index.html" class="btn-secondary-dark btn-compact">
-            <span>View Finny page</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="dossier-actions">
+            <a href="finny/index.html" class="btn-secondary-dark btn-compact">
+              <span>View Finny page</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <div class="dossier-legal-links">
+              <a href="finny/pp.html">Privacy Policy</a>
+              <span aria-hidden="true" style="color: var(--text-tertiary);">·</span>
+              <a href="finny/tc.html">Terms &amp; Conditions</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -489,10 +523,17 @@
             <span class="permission-pill">POST_NOTIFICATIONS</span>
           </div>
 
-          <a href="habittracker/index.html" class="btn-secondary-dark btn-compact">
-            <span>View Habit Flow page</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="dossier-actions">
+            <a href="habittracker/index.html" class="btn-secondary-dark btn-compact">
+              <span>View Habit Flow page</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <div class="dossier-legal-links">
+              <a href="habittracker/pp.html">Privacy Policy</a>
+              <span aria-hidden="true" style="color: var(--text-tertiary);">·</span>
+              <a href="habittracker/tc.html">Terms &amp; Conditions</a>
+            </div>
+          </div>
         </div>
       </section>
     </div>

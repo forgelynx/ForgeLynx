@@ -79,6 +79,34 @@
       border: 1px solid var(--glass-border);
     }
 
+    .hero-legal-links {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .hero-legal-links a {
+      color: var(--text-dim);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .hero-legal-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .hero-legal-sep {
+      color: var(--text-dim);
+      opacity: 0.45;
+      user-select: none;
+    }
+
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(24px);
@@ -335,6 +363,11 @@
         </svg>
         Download on Play Store
       </a>
+      <div class="hero-legal-links">
+        <a href="pp.html">Privacy Policy</a>
+        <span class="hero-legal-sep" aria-hidden="true">&bull;</span>
+        <a href="tc.html">Terms &amp; Conditions</a>
+      </div>
     </section>
 
     <section class="bento-grid">
@@ -419,7 +452,7 @@
         Policy</a>
       <a href="tc.html"
         style="color: var(--text-dim); margin: 0 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; text-decoration: none;">Terms
-        of Service</a>
+        &amp; Conditions</a>
       <a href="mailto:leanbytes.in@gmail.com"
         style="color: var(--text-dim); margin: 0 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; text-decoration: none;">Support</a>
     </div>

@@ -109,6 +109,40 @@
             font-size: 14px;
         }
 
+        .section ul {
+            margin: 0 0 20px 24px;
+            color: #94A3B8;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .pkg-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(20, 184, 166, 0.35);
+            background: rgba(20, 184, 166, 0.1);
+            color: #14B8A6;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 13px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
         .back-link {
             display: inline-flex;
             align-items: center;
@@ -116,25 +150,44 @@
             color: #14B8A6;
             text-decoration: none;
             font-weight: 600;
-            margin-bottom: 32px;
+        }
+
+        .doc-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(20, 184, 166, 0.25);
+            background: rgba(17, 25, 42, 0.7);
+        }
+
+        .doc-link:hover {
+            color: #FFFFFF;
+            border-color: #14B8A6;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="index.html" class="back-link">← Back to App</a>
+        <div class="top-nav">
+            <a href="index.html" class="back-link">← Back to Habit Flow</a>
+            <a href="tc.html" class="doc-link">Terms &amp; Conditions</a>
+        </div>
         
         <header>
             <div class="logo">Habit Flow</div>
             <p class="subtitle">Privacy Policy</p>
+            <span class="pkg-badge">com.bytes.habittracker</span>
         </header>
 
         <section class="section">
-            <p style="font-style: italic; margin-bottom: 32px;">Effective Date: May 1, 2026</p>
+            <p style="font-style: italic; margin-bottom: 32px;">Effective Date: December 20, 2026</p>
             
             <h2>Introduction</h2>
             <p>
-                At Habit Flow, we believe your habits are a private part of your personal journey. This Privacy Policy outlines how we handle your information with a focus on maximum transparency and user control.
+                At Habit Flow (package ID <code>com.bytes.habittracker</code>), we believe your habits are a private part of your personal journey. This Privacy Policy outlines how we handle your information with a focus on maximum transparency and user control. It applies solely to Habit Flow and is separate from policies for other Lean Bytes apps such as Finny (<code>bytes.habit.tracker</code>).
             </p>
 
             <h2>Data Collection & Storage</h2>
@@ -151,15 +204,18 @@
 
             <h3>Third-Party Services</h3>
             <p>
-                To maintain app stability and improve user experience, we utilize:
-                <ul>
-                    <li><strong>Google Firebase:</strong> For anonymous crash reporting (Crashlytics) and basic usage analytics.</li>
-                    <li><strong>Supabase:</strong> For secure authentication and data synchronization.</li>
-                    <li><strong>Google Play Store / Apple App Store:</strong> For processing subscription payments.</li>
-                </ul>
+                To maintain app stability, provide cloud sync, manage subscriptions, and support the free tier, Habit Flow utilizes:
             </p>
+            <ul>
+                <li><strong>Google Firebase (Analytics &amp; Crashlytics):</strong> For crash reporting and usage analytics to improve app stability.</li>
+                <li><strong>Supabase (Auth, PostgREST &amp; Realtime):</strong> For secure account authentication and optional cross-device data synchronization.</li>
+                <li><strong>Google Sign-In / Credential Manager:</strong> For optional sign-in using your Google account.</li>
+                <li><strong>Google AdMob:</strong> For displaying ads (including optional rewarded ads) in the free version of the app.</li>
+                <li><strong>Superwall:</strong> For paywall presentation and subscription flow management.</li>
+                <li><strong>Google Play Billing / Apple App Store:</strong> For processing subscription payments.</li>
+            </ul>
 
-            <h3>Subscriptions & Payments</h3>
+            <h3>Subscriptions &amp; Payments</h3>
             <p>
                 Habit Flow offers a Premium subscription. All financial transactions are handled securely by the respective app store (Google or Apple). We do not collect or store your payment card details or bank information. We only receive confirmation of your subscription status to unlock premium features.
             </p>
@@ -167,16 +223,24 @@
             <h3>Device Permissions</h3>
             <p>
                 The app requires the following permissions for its core functionality:
-                <ul>
-                    <li><strong>POST_NOTIFICATIONS:</strong> To deliver your scheduled habit reminders.</li>
-                    <li><strong>RECEIVE_BOOT_COMPLETED:</strong> To automatically reschedule your reminders after your device restarts.</li>
-                    <li><strong>INTERNET:</strong> To synchronize your data with the cloud (if enabled).</li>
-                </ul>
             </p>
+            <ul>
+                <li><strong>POST_NOTIFICATIONS:</strong> To deliver your scheduled habit reminders.</li>
+                <li><strong>SCHEDULE_EXACT_ALARM:</strong> To trigger reminders at your exact chosen time.</li>
+                <li><strong>RECEIVE_BOOT_COMPLETED:</strong> To automatically reschedule your reminders after your device restarts.</li>
+                <li><strong>VIBRATE:</strong> To provide haptic feedback for reminders and interactions.</li>
+                <li><strong>INTERNET:</strong> To synchronize your data with the cloud (if enabled), display ads on the free tier, and load subscription services.</li>
+                <li><strong>com.android.vending.BILLING:</strong> To process optional in-app purchases and subscriptions via Google Play.</li>
+            </ul>
 
-            <h2>Data Retention & Deletion</h2>
+            <h2>Data Retention &amp; Deletion</h2>
             <p>
                 You have full control over your data. You can delete individual habits or your entire account directly from the app settings. Account deletion triggers a <strong>cascade delete</strong> on our servers, immediately and permanently removing all your habits and logs from Supabase.
+            </p>
+
+            <h2 id="terms">Terms &amp; Conditions</h2>
+            <p>
+                Please review Habit Flow's full <a href="tc.html" style="color: #14B8A6;">Terms &amp; Conditions</a> for usage limits, subscription billing, cancellations, and liability terms.
             </p>
 
             <h2>Contact Us</h2>
@@ -186,7 +250,7 @@
         </section>
 
         <div class="footer">
-            &copy; 2026 Lean Bytes. All rights reserved.
+            &copy; 2026 Lean Bytes &bull; Habit Flow (com.bytes.habittracker). All rights reserved.
         </div>
     </div>
 </body>

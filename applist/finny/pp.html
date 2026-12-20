@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="logo.png" type="image/png">
+  <title>Finny - Privacy Policy</title>
+  <meta name="description"
+    content="Privacy Policy for Finny (bytes.habit.tracker), an offline-first habit tracker by Lean Bytes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --accent-primary: #88C6FF;
+      --accent-secondary: #106BE2;
+      --accent-emerald: #2CE68E;
+      --bg-deep: #0B1929;
+      --bg-surface: #101C2D;
+      --bg-card: rgba(16, 28, 45, 0.85);
+      --border: rgba(136, 198, 255, 0.22);
+      --text-primary: #F3F7FF;
+      --text-dim: #B8C8DC;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 107, 226, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(136, 198, 255, 0.14) 0%, transparent 42%);
+    }
+
+    h1,
+    h2,
+    h3,
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .doc-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .doc-switch a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 28, 45, 0.6);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .doc-switch a:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    header {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 36px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .logo-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(16, 107, 226, 0.3);
+    }
+
+    .logo {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #88C6FF, #2CE68E);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(136, 198, 255, 0.1);
+      color: var(--accent-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .section {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .effective-date {
+      font-style: italic;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+    }
+
+    .section h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 34px 0 14px;
+      color: var(--accent-primary);
+      letter-spacing: -0.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(136, 198, 255, 0.16);
+    }
+
+    .section h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .section h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 24px 0 10px;
+      color: var(--text-primary);
+    }
+
+    .section p {
+      font-size: 1rem;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .section ul {
+      margin: 0 0 18px 22px;
+      color: var(--text-dim);
+    }
+
+    .section li {
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .section strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--accent-primary);
+      background: rgba(136, 198, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .highlight-box {
+      background: rgba(44, 230, 142, 0.06);
+      border: 1px solid rgba(44, 230, 142, 0.28);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin: 20px 0 24px;
+    }
+
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-link {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px 12px 0;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      opacity: 0.78;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 14px 48px;
+      }
+
+      header,
+      .section {
+        padding: 28px 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <nav class="top-nav" aria-label="Page navigation">
+      <a href="index.html" class="back-link">&larr; Back to Finny</a>
+      <div class="doc-switch">
+        <a href="tc.html">Terms &amp; Conditions</a>
+      </div>
+    </nav>
+
+    <header>
+      <img src="logo.png" alt="Finny logo" class="logo-img">
+      <div class="logo">Finny</div>
+      <p class="subtitle">Privacy Policy</p>
+      <span class="pkg-badge">bytes.habit.tracker</span>
+    </header>
+
+    <main class="section">
+      <p class="effective-date">Effective Date: December 20, 2026</p>
+
+      <h2>1. Introduction</h2>
+      <p>
+        Finny (package ID <code>bytes.habit.tracker</code>) is a companion-driven, offline-first habit tracker
+        developed by <strong>Lean Bytes</strong>. This Privacy Policy explains how Finny handles your information on
+        Android and iOS. It applies only to Finny and is separate from policies for other Lean Bytes apps such as Habit
+        Flow (<code>com.bytes.habittracker</code>).
+      </p>
+
+      <div class="highlight-box">
+        <p><strong>Offline by Design:</strong> Finny does not require an account, does not sync your habits to our
+          servers, does not show ads, and does not include analytics or crash-reporting SDKs. Your habits, check-ins,
+          streaks, mascot progress, and preferences stay locally on your device.</p>
+      </div>
+
+      <h2>2. Information Stored on Your Device</h2>
+      <p>
+        All data you create in Finny is stored locally inside the app's private storage using a Room database with
+        bundled SQLite and local platform preferences. This includes:
+      </p>
+      <ul>
+        <li>Habit names, goals (binary or measured targets), units, schedules, and pause history.</li>
+        <li>Completion logs, streak records, and unlocked mascot/theme selections.</li>
+        <li>Reminder schedules and local preferences (such as active mascot or launcher icon choice).</li>
+        <li>Any optional Lifesaver balance earned or purchased inside the app.</li>
+      </ul>
+      <p>
+        On Android, Finny explicitly sets <code>android:allowBackup="false"</code> and configures
+        <code>dataExtractionRules</code> to exclude both its database and shared preferences from cloud backup and
+        device-to-device transfer.
+      </p>
+
+      <h2>3. Local JSON Backup &amp; Export</h2>
+      <p>
+        Finny lets you manually export and restore your habits and completion logs as a JSON file through your device's
+        system share sheet or document picker. These files are generated strictly on your device and are only saved or
+        shared to the destination you explicitly select. Lean Bytes never receives a copy of your backups.
+      </p>
+
+      <h2>4. Network Access, Ads &amp; Analytics</h2>
+      <ul>
+        <li><strong>No Direct Internet Permission (Android):</strong> Finny's Android manifest explicitly removes
+          <code>android.permission.INTERNET</code> using <code>tools:node="remove"</code>.</li>
+        <li><strong>No Cloud Sync or Accounts:</strong> Finny does not connect to Supabase, Firebase, or any Lean Bytes
+          backend server.</li>
+        <li><strong>No Advertising or Tracking SDKs:</strong> Finny does not include AdMob, Firebase Analytics,
+          Crashlytics, Meta SDK, or behavioral tracking tools.</li>
+      </ul>
+
+      <h2>5. In-App Purchases &amp; Subscriptions</h2>
+      <p>
+        Finny offers optional paid features—such as Plus subscriptions (Monthly or Annual) and one-time Lifesaver
+        packs—processed through the device's official app store (Google Play Billing on Android, or the corresponding
+        platform store on iOS).
+      </p>
+      <p>
+        Billing communication is handled securely by the app store's system service. Lean Bytes does not collect,
+        receive, or store your payment card details, bank information, or billing address. Finny only checks
+        entitlement and purchase status from the store to unlock purchased features and restore prior purchases.
+      </p>
+
+      <h2>6. Device Permissions</h2>
+      <p>Finny requests only the permissions required for its local features:</p>
+      <ul>
+        <li><strong>POST_NOTIFICATIONS:</strong> To deliver your scheduled local habit reminders.</li>
+        <li><strong>RECEIVE_BOOT_COMPLETED:</strong> To automatically reschedule your local reminders after your device
+          restarts.</li>
+        <li><strong>VIBRATE:</strong> To provide optional haptic feedback for check-ins and reminders.</li>
+        <li><strong>INTERNET:</strong> Explicitly removed on Android (<code>tools:node="remove"</code>).</li>
+      </ul>
+
+      <h2>7. Home Screen Widgets</h2>
+      <p>
+        Finny provides Android Glance widgets (Today's habits, 12-week Habit Heatmap, and Habit buddy) and iOS WidgetKit
+        support. These widgets read your habit data directly from local on-device storage to display progress and
+        support quick check-ins.
+      </p>
+
+      <h2>8. Data Retention &amp; Deletion</h2>
+      <p>
+        Because your habit data is stored locally on your device, you are in complete control of it at all times. You
+        can delete individual habits inside the app, clear app storage in your device settings, or uninstall Finny to
+        permanently remove all local habit data. Any JSON backup files you manually exported must be deleted from the
+        location where you saved them.
+      </p>
+
+      <h2>9. Children's Privacy</h2>
+      <p>
+        Finny does not knowingly collect personal information from children or any other users, as habit data stays
+        strictly local on the user's device and the app requires no account registration.
+      </p>
+
+      <h2>10. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time if Finny adds new features or changes platform requirements.
+        Updates will be posted on this page with a revised effective date.
+      </p>
+
+      <h2 id="terms">11. Terms &amp; Conditions</h2>
+      <p>
+        Your use of Finny is also governed by Finny's standalone
+        <a href="tc.html" class="policy-link">Terms &amp; Conditions</a>.
+      </p>
+
+      <h2>12. Contact Us</h2>
+      <p>
+        If you have questions about Finny's privacy practices, contact Lean Bytes at
+        <a href="mailto:leanbytes.in@gmail.com" class="policy-link">leanbytes.in@gmail.com</a>.
+      </p>
+    </main>
+
+    <footer class="footer">
+      &copy; 2026 Lean Bytes &bull; Finny (bytes.habit.tracker). All rights reserved.
+    </footer>
+  </div>
+</body>
+
+</html>
