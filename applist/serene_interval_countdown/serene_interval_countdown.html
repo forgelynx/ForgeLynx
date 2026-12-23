@@ -4,276 +4,950 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Serene Interval Countdown - Tranquil Precision</title>
+  <title>Ticker — Countdowns for what matters</title>
   <meta name="description"
-    content="Experience tranquility with Serene Interval Countdown. A premium, glassmorphic timer designed for focus, meditation, and mindful intervals.">
-  <meta property="og:title" content="Serene Interval Countdown">
-  <meta property="og:description" content="Master your time with serenity. Premium glassmorphic design meets precise interval tracking.">
+    content="Make every day count with Ticker. Track birthdays, trips, and big days with live countdowns, customizable home screen widgets, 12 color themes, and dark mode.">
+  <meta property="og:title" content="Ticker — Countdowns for what matters">
+  <meta property="og:description" content="Birthdays, trips, and big days — with live countdowns and customizable home screen widgets.">
   <meta property="og:image" content="serene_logo.png">
+  <link rel="icon" href="serene_logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
     :root {
-      --accent-primary: #4D626C; /* Serene Palette Primary */
-      --accent-secondary: #00BFA5; /* Arctic Teal */
-      --accent-soft: #CFE6F2;
-      --bg-deep: #0A0F12;
-      --glass-bg: rgba(77, 98, 108, 0.1);
-      --glass-border: rgba(255, 255, 255, 0.1);
-      --text-on-surface: #F2FAFF;
-      --text-dim: #94A3B8;
+      /* Ticker Dark Mint Palette (TickerColors.kt) */
+      --ticker-bg: #101C18;
+      --ticker-surface-lowest: #0D1714;
+      --ticker-surface: #16241F;
+      --ticker-surface-container: #1B2B25;
+      --ticker-surface-high: #22352E;
+      --ticker-surface-highest: #2A4037;
+      --ticker-primary: #78D8BF;
+      --ticker-on-primary: #102C25;
+      --ticker-brand: #196757;
+      --ticker-mint-bg: #E0F4ED;
+      --ticker-mint-dark-bg: #15372F;
+      --ticker-mint-text: #A6E9D5;
+      --ticker-mint-ink: #123D32;
+      --ticker-text: #E7F3EE;
+      --ticker-text-sub: #ADC5BB;
+      --ticker-border: rgba(166, 233, 213, 0.14);
+      --ticker-border-strong: rgba(120, 216, 191, 0.34);
+
+      /* Active preview swatch (updates live when user clicks a swatch) */
+      --swatch-accent: #78D8BF;
+      --swatch-card-bg: #15372F;
+      --swatch-card-ink: #E7F3EE;
+      --swatch-pill-bg: rgba(120, 216, 191, 0.16);
+      --swatch-pill-ink: #A6E9D5;
+      --swatch-ring: rgba(120, 216, 191, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     body {
-      background-color: var(--bg-deep);
-      color: var(--text-on-surface);
-      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--ticker-bg);
+      color: var(--ticker-text);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(0, 191, 165, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 90% 80%, rgba(77, 98, 108, 0.1) 0%, transparent 50%);
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% -8%, rgba(25, 103, 87, 0.42) 0%, transparent 65%),
+        radial-gradient(circle at 88% 35%, rgba(120, 216, 191, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 12% 78%, rgba(49, 126, 107, 0.12) 0%, transparent 50%);
     }
 
     h1, h2, h3, .display-font {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
     }
 
-    .app-header {
-      text-align: center;
-      padding: 8rem 0 4rem;
+    .container {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Subtle ripple rings echoing Ticker's pinned card */
+    .ripple-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ripple-backdrop svg {
+      position: absolute;
+      right: -180px;
+      top: -120px;
+      width: 780px;
+      height: 780px;
+      opacity: 0.22;
+    }
+
+    main, footer {
       position: relative;
+      z-index: 1;
     }
 
-    .app-logo-large {
-      width: 160px;
-      height: 160px;
-      border-radius: 40px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-      margin-bottom: 2.5rem;
-      border: 1px solid var(--glass-border);
-      background: #0D161B;
-      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    .subpage-back-btn {
+      background: rgba(22, 36, 31, 0.82);
+      border-color: var(--ticker-border);
+      color: var(--ticker-text);
+      font-family: 'DM Sans', sans-serif;
     }
 
-    .app-logo-large:hover {
-        transform: scale(1.05) rotate(2deg);
+    .subpage-back-btn:hover {
+      border-color: var(--ticker-border-strong);
+      color: var(--ticker-primary);
     }
 
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 32px;
-      padding: 2rem;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .glass-card:hover {
-      border-color: var(--accent-secondary);
-      background: rgba(77, 98, 108, 0.15);
-      transform: translateY(-8px);
-    }
-
-    .bento-grid {
+    /* Hero */
+    .hero {
+      padding: 6.5rem 0 3.5rem;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: auto auto;
-      gap: 1.5rem;
-      margin: 4rem 0;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 3.5rem;
+      align-items: center;
     }
 
-    .feature-main {
-      grid-column: span 2;
-      grid-row: span 2;
+    .hero-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .app-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid var(--ticker-border-strong);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .brand-meta {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 4rem;
-      background: linear-gradient(135deg, rgba(77, 98, 108, 0.2), rgba(0, 191, 165, 0.1));
+      gap: 0.12rem;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ticker-text);
+    }
+
+    .brand-pkg {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ticker-primary);
+      letter-spacing: 0.01em;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(0, 191, 165, 0.1);
-      color: var(--accent-secondary);
-      padding: 0.5rem 1.2rem;
-      border-radius: 100px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      gap: 0.45rem;
+      background: var(--ticker-surface-high);
+      border: 1px solid var(--ticker-border);
+      color: var(--ticker-mint-text);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(0, 191, 165, 0.2);
+      margin-bottom: 1.25rem;
     }
 
-    .download-btn {
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ticker-primary);
+      box-shadow: 0 0 10px rgba(120, 216, 191, 0.85);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: var(--ticker-text);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title .accent {
+      color: var(--ticker-primary);
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--ticker-text-sub);
+      line-height: 1.65;
+      max-width: 50ch;
+      margin: 0 0 2.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 1rem;
-      background: white;
-      color: var(--bg-deep);
-      padding: 1.25rem 2.5rem;
-      border-radius: 20px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: all 0.3s ease;
+      gap: 0.65rem;
+      background: var(--ticker-primary);
+      color: var(--ticker-on-primary);
+      padding: 0.95rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
       text-decoration: none;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-      font-family: 'Outfit', sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 12px 30px rgba(25, 103, 87, 0.45);
     }
 
-    .download-btn:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 25px 50px rgba(0, 191, 165, 0.2);
-      background: var(--accent-secondary);
-      color: white;
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--ticker-mint-text);
+      box-shadow: 0 16px 36px rgba(120, 216, 191, 0.28);
     }
 
-    .feature-icon {
-        font-size: 2.5rem;
-        margin-bottom: 1.5rem;
-        display: block;
-    }
-
-    .footer {
-      margin-top: 10rem;
-      padding: 6rem 0;
-      border-top: 1px solid var(--glass-border);
-      text-align: center;
-    }
-
-    .footer-links a {
-      color: var(--text-dim);
-      margin: 0 1.5rem;
-      text-decoration: none;
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--ticker-surface-container);
+      color: var(--ticker-text);
+      border: 1px solid var(--ticker-border);
+      padding: 0.92rem 1.5rem;
+      border-radius: 999px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ticker-border-strong);
+      background: var(--ticker-surface-high);
+    }
+
+    /* Split-flap Hero Showcase Card */
+    .flip-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .flip-frame {
+      position: relative;
+      background: var(--ticker-mint-bg);
+      color: var(--ticker-mint-ink);
+      border-radius: 32px;
+      padding: 2rem 1.75rem 1.6rem;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-frame:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .flip-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .flip-tile {
+      position: relative;
+      background: var(--ticker-brand);
+      color: #FFFFFF;
+      border-radius: 22px;
+      aspect-ratio: 1 / 1.05;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(4.5rem, 8vw, 6.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .flip-tile::before {
+      content: "";
+      position: absolute;
+      inset: 50% 0 0 0;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .flip-tile::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      background: rgba(16, 28, 24, 0.55);
+      pointer-events: none;
+    }
+
+    .flip-caption {
+      margin-top: 1.15rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ticker-mint-ink);
+      opacity: 0.82;
+    }
+
+    /* Interactive Swatch Preview Bar */
+    .swatch-card {
+      background: var(--swatch-card-bg);
+      border: 1px solid var(--ticker-border);
+      border-radius: 26px;
+      padding: 1.35rem 1.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .swatch-card-ripple {
+      position: absolute;
+      right: -36px;
+      bottom: -44px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--swatch-ring) 0%, var(--swatch-ring) 38%, transparent 39%, transparent 56%, var(--swatch-ring) 57%, var(--swatch-ring) 70%, transparent 71%);
+      pointer-events: none;
+    }
+
+    .swatch-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      position: relative;
+    }
+
+    .swatch-card-date {
+      font-size: 0.78rem;
+      color: var(--ticker-text-sub);
+      font-weight: 500;
+    }
+
+    .swatch-card-pill {
+      background: var(--swatch-pill-bg);
+      color: var(--swatch-pill-ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .swatch-card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--swatch-card-ink);
+      margin-bottom: 0.25rem;
+      position: relative;
+    }
+
+    .swatch-card-count {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .swatch-card-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--swatch-accent);
+      letter-spacing: -0.03em;
       transition: color 0.3s ease;
     }
 
-    .footer-links a:hover {
-      color: var(--accent-secondary);
+    .swatch-card-unit {
+      font-size: 0.85rem;
+      color: var(--ticker-text-sub);
     }
 
-    @media (max-width: 992px) {
-      .bento-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .swatch-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .swatch-picker-label {
+      font-size: 0.76rem;
+      color: var(--ticker-text-sub);
+      font-weight: 600;
+    }
+
+    .swatch-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .swatch-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-dot[aria-pressed="true"] {
+      border-color: #FFFFFF;
+      transform: scale(1.12);
+    }
+
+    /* Section */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ticker-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-sub {
+      color: var(--ticker-text-sub);
+      font-size: 1.02rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--ticker-surface);
+      border: 1px solid var(--ticker-border);
+      border-radius: 26px;
+      padding: 1.75rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ticker-border-strong);
+      background: var(--ticker-surface-container);
+    }
+
+    .card-wide {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--ticker-mint-dark-bg) 0%, var(--ticker-surface) 100%);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1.15rem;
+      background: var(--ticker-surface-high);
+      border: 1px solid var(--ticker-border);
+    }
+
+    .card h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: var(--ticker-text);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ticker-text-sub);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .widget-styles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .chip {
+      background: var(--ticker-surface-high);
+      border: 1px solid var(--ticker-border);
+      color: var(--ticker-mint-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    /* Countdown Mini Grid (echoing Home screen) */
+    .events-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .mini-event {
+      border-radius: 22px;
+      padding: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--ticker-surface);
+    }
+
+    .mini-event-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .mini-event-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ticker-text);
+      margin-bottom: 0.15rem;
+    }
+
+    .mini-event-date {
+      font-size: 0.76rem;
+      color: var(--ticker-text-sub);
+      margin-bottom: 0.7rem;
+    }
+
+    .mini-event-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .mini-event-unit {
+      font-size: 0.76rem;
+      color: var(--ticker-text-sub);
+      margin-top: 0.2rem;
+    }
+
+    /* Swatch Showcase */
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .palette-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--ticker-surface-container);
+      border: 1px solid var(--ticker-border);
+      padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ticker-text);
+    }
+
+    .palette-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 5rem;
+      padding: 3.5rem 0 4rem;
+      border-top: 1px solid var(--ticker-border);
+      background: var(--ticker-surface-lowest);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--ticker-text-sub);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ticker-primary);
+    }
+
+    .footer-copy {
+      color: var(--ticker-text-sub);
+      font-size: 0.86rem;
+      opacity: 0.78;
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 5.5rem;
+        gap: 2.75rem;
       }
-      .feature-main {
+      .flip-frame {
+        transform: none;
+        max-width: 420px;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card-wide {
         grid-column: span 2;
+      }
+      .events-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 600px) {
-        .bento-grid {
-            grid-template-columns: 1fr;
-        }
-        .feature-main {
-            grid-column: span 1;
-            padding: 2rem;
-        }
-        .app-logo-large {
-            width: 120px;
-            height: 120px;
-        }
+      .bento-grid,
+      .events-strip {
+        grid-template-columns: 1fr;
+      }
+      .card-wide {
+        grid-column: span 1;
+      }
+      .container {
+        width: min(1120px, calc(100% - 1.75rem));
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="ripple-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none">
+      <circle cx="380" cy="220" r="90" stroke="#78D8BF" stroke-width="1.5" />
+      <circle cx="380" cy="220" r="150" stroke="#78D8BF" stroke-width="1.5" />
+      <circle cx="380" cy="220" r="210" stroke="#78D8BF" stroke-width="1.5" />
+      <circle cx="380" cy="220" r="270" stroke="#78D8BF" stroke-width="1.5" />
+      <circle cx="380" cy="220" r="330" stroke="#78D8BF" stroke-width="1.5" />
+    </svg>
+  </div>
+
   <div class="subpage-back-nav">
     <a href="../apps.html" class="subpage-back-btn">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path d="M15 19l-7-7 7-7" />
       </svg>
-      Back to Portfolio
+      Back to Catalog
     </a>
   </div>
 
   <main class="container">
-    <section class="app-header">
-      <img src="serene_logo.png" alt="Serene Logo" class="app-logo-large fade-in">
-      <div class="status-pill fade-in" style="animation-delay: 0.1s">• Now Available</div>
-      <h1 class="fade-in" style="font-size: 4.5rem; letter-spacing: -2px; margin-bottom: 0.5rem; animation-delay: 0.2s;">
-        Serene Interval
-      </h1>
-      <p class="fade-in" style="font-size: 1.5rem; color: var(--text-dim); max-width: 700px; margin: 0 auto 3rem; animation-delay: 0.3s;">
-        Master your time with tranquility. A premium interval timer designed for deep work, meditation, and focused presence.
-      </p>
-      <a href="#" class="download-btn fade-in" style="animation-delay: 0.4s;">
-        Get on Google Play
-      </a>
-    </section>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-brand-row">
+          <img src="serene_logo.png" alt="Ticker app logo" class="app-logo">
+          <div class="brand-meta">
+            <span class="brand-name">Ticker</span>
+            <span class="brand-pkg">com.countdown.widget</span>
+          </div>
+        </div>
 
-    <div class="bento-grid">
-      <!-- Main Feature -->
-      <div class="glass-card feature-main fade-in">
-        <span class="feature-icon">⏳</span>
-        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Tranquil Flow</h2>
-        <p style="color: var(--text-dim); font-size: 1.1rem; line-height: 1.6;">
-          Experience precise interval tracking wrapped in a soothing glassmorphic interface. No distractions, just your countdown and peace of mind.
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Android &amp; iOS · Widgets</span>
+        </div>
+
+        <h1 class="hero-title">
+          Make every<br>day <span class="accent">count.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Track birthdays, trips, and big days with crisp live countdowns, customizable home screen widgets, 12 color themes, and a calm dark mode built with Compose Multiplatform.
         </p>
-      </div>
 
-      <!-- Detail Cards -->
-      <div class="glass-card fade-in" style="animation-delay: 0.1s">
-        <span class="feature-icon">✨</span>
-        <h3 style="font-size: 1.5rem; margin-bottom: 0.8rem;">Ambient UI</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">Soft blurs and elegant animations that respond to your presence.</p>
-      </div>
-
-      <div class="glass-card fade-in" style="animation-delay: 0.2s">
-        <span class="feature-icon">🧘</span>
-        <h3 style="font-size: 1.5rem; margin-bottom: 0.8rem;">Mindful Presets</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">Pre-configured timers for Pomodoro, Box Breathing, and Zazen.</p>
-      </div>
-
-      <div class="glass-card fade-in" style="animation-delay: 0.3s; grid-column: span 2;">
-        <div style="display: flex; justify-content: space-between; align-items: start;">
-            <div>
-                <h3 style="font-size: 1.5rem; margin-bottom: 0.8rem;">Sonic Harmony</h3>
-                <p style="color: var(--text-dim); font-size: 0.9rem;">Gentle, non-intrusive soundscapes to mark your intervals.</p>
-            </div>
-            <div style="font-size: 2.5rem;">🎵</div>
+        <div class="hero-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.countdown.widget" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.92 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
+            </svg>
+            Get on Google Play
+          </a>
+          <a href="#features" class="btn-secondary">Explore features</a>
         </div>
       </div>
-    </div>
 
-    <section class="glass-card fade-in" style="padding: 4rem; text-align: center; margin-bottom: 4rem;">
-        <h2 style="font-size: 3rem; margin-bottom: 2rem;">Elegance in Every Second</h2>
-        <p style="color: var(--text-dim); font-size: 1.2rem; line-height: 1.8; max-width: 800px; margin: 0 auto;">
-            Serene Interval Countdown isn't just a tool; it's a companion for your journey toward discipline and stillness. Designed with the "Serene" design system, it adapts to your environment while providing the precision you need for high-performance work or deep relaxation.
+      <!-- Right: Split-Flap Mark + Live Swatch Preview -->
+      <div class="flip-stage">
+        <div class="flip-frame" aria-label="Ticker countdown flip display showing 14 days until takeoff">
+          <div class="flip-tiles">
+            <div class="flip-tile">1</div>
+            <div class="flip-tile">4</div>
+          </div>
+          <div class="flip-caption">Days until takeoff</div>
+        </div>
+
+        <div class="swatch-card" id="swatchPreview">
+          <div class="swatch-card-ripple" aria-hidden="true"></div>
+          <div class="swatch-card-top">
+            <span class="swatch-card-date">Pinned · Dec 6</span>
+            <span class="swatch-card-pill" id="swatchName">Mint</span>
+          </div>
+          <div class="swatch-card-title">Japan Trip</div>
+          <div class="swatch-card-count">
+            <span class="swatch-card-num">14</span>
+            <span class="swatch-card-unit">days left</span>
+          </div>
+
+          <div class="swatch-picker">
+            <span class="swatch-picker-label">Try theme swatch</span>
+            <div class="swatch-dots" role="group" aria-label="Preview Ticker theme swatches">
+              <button type="button" class="swatch-dot" style="background:#317E6B" data-name="Mint" data-accent="#78D8BF" data-bg="#15372F" data-pill-bg="rgba(120,216,191,0.16)" data-pill-ink="#A6E9D5" data-ring="rgba(120,216,191,0.18)" aria-label="Mint theme" aria-pressed="true"></button>
+              <button type="button" class="swatch-dot" style="background:#FB7185" data-name="Rose" data-accent="#FB7185" data-bg="#450A0A" data-pill-bg="rgba(251,113,133,0.18)" data-pill-ink="#FECDD3" data-ring="rgba(251,113,133,0.18)" aria-label="Rose theme" aria-pressed="false"></button>
+              <button type="button" class="swatch-dot" style="background:#FB923C" data-name="Peach" data-accent="#FB923C" data-bg="#431407" data-pill-bg="rgba(251,146,60,0.18)" data-pill-ink="#FFEDD5" data-ring="rgba(251,146,60,0.18)" aria-label="Peach theme" aria-pressed="false"></button>
+              <button type="button" class="swatch-dot" style="background:#C084FC" data-name="Lavender" data-accent="#C084FC" data-bg="#3B0764" data-pill-bg="rgba(192,132,252,0.18)" data-pill-ink="#E9D5FF" data-ring="rgba(192,132,252,0.18)" aria-label="Lavender theme" aria-pressed="false"></button>
+              <button type="button" class="swatch-dot" style="background:#60A5FA" data-name="Sky" data-accent="#60A5FA" data-bg="#082F49" data-pill-bg="rgba(96,165,250,0.18)" data-pill-ink="#BAE6FD" data-ring="rgba(96,165,250,0.18)" aria-label="Sky theme" aria-pressed="false"></button>
+              <button type="button" class="swatch-dot" style="background:#FBBF24" data-name="Amber" data-accent="#FBBF24" data-bg="#451A03" data-pill-bg="rgba(251,191,36,0.18)" data-pill-ink="#FDE68A" data-ring="rgba(251,191,36,0.18)" aria-label="Amber theme" aria-pressed="false"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Preview Strip -->
+    <section class="section" aria-label="Sample upcoming countdowns">
+      <div class="events-strip">
+        <div class="mini-event">
+          <div class="mini-event-badge" style="background: rgba(251, 113, 133, 0.16); color: #FECDD3;">🎂</div>
+          <div class="mini-event-title">Maya's Birthday</div>
+          <div class="mini-event-date">Dec 13, 2026</div>
+          <div class="mini-event-num" style="color: #FB7185;">21</div>
+          <div class="mini-event-unit">days left</div>
+        </div>
+
+        <div class="mini-event">
+          <div class="mini-event-badge" style="background: rgba(251, 146, 60, 0.16); color: #FFEDD5;">🏃</div>
+          <div class="mini-event-title">Half Marathon</div>
+          <div class="mini-event-date">Dec 24, 2026</div>
+          <div class="mini-event-num" style="color: #FB923C;">32</div>
+          <div class="mini-event-unit">days left</div>
+        </div>
+
+        <div class="mini-event">
+          <div class="mini-event-badge" style="background: rgba(192, 132, 252, 0.16); color: #E9D5FF;">💜</div>
+          <div class="mini-event-title">Wedding Day</div>
+          <div class="mini-event-date">Jan 8, 2027</div>
+          <div class="mini-event-num" style="color: #C084FC;">47</div>
+          <div class="mini-event-unit">days left</div>
+        </div>
+
+        <div class="mini-event">
+          <div class="mini-event-badge" style="background: rgba(96, 165, 250, 0.16); color: #BAE6FD;">🎓</div>
+          <div class="mini-event-title">Graduation</div>
+          <div class="mini-event-date">Jan 24, 2027</div>
+          <div class="mini-event-num" style="color: #60A5FA;">63</div>
+          <div class="mini-event-unit">days left</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <span class="section-eyebrow">Features</span>
+        <h2 class="section-title">Countdowns that feel like home.</h2>
+        <p class="section-sub">
+          Designed with soft surfaces, crisp DM Sans typography, and tailored layouts for both your app and your home screen.
         </p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="card card-wide">
+          <div class="card-icon">🧩</div>
+          <h3>Style your home screen widgets</h3>
+          <p>
+            Place single-event countdown widgets or an upcoming events list right on your home screen. Adjust card layout, color swatch, font size, corner radius, opacity, and padding with a live preview before saving.
+          </p>
+          <div class="widget-styles">
+            <span class="chip">Classic</span>
+            <span class="chip">Compact</span>
+            <span class="chip">Split</span>
+            <span class="chip">Hero</span>
+            <span class="chip">Upcoming List</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">⏱️</div>
+          <h3>Live event countdowns</h3>
+          <p>
+            See your big day tick down in days, hours, minutes, and seconds with pin-to-top priority and quick sort controls.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🌙</div>
+          <h3>After-hours dark mode</h3>
+          <p>
+            Deep Zinc and Forest Mint dark surfaces keep every event crisp and comfortable at night without harsh contrast.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🔔</div>
+          <h3>Notes &amp; reminders</h3>
+          <p>
+            Attach packing lists or reminders to each event and schedule exact notifications — 7 days before, 1 day before, or right on time.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎨</div>
+          <h3>Dynamic app icons</h3>
+          <p>
+            Match your launcher icon directly to your favorite swatch across 12 curated color palettes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 12 Swatches -->
+    <section class="section">
+      <div class="card" style="padding: 2.25rem;">
+        <span class="section-eyebrow">12 Color Palettes</span>
+        <h2 class="section-title" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Give every countdown its own look.</h2>
+        <p class="section-sub" style="max-width: 62ch;">
+          Six free starter swatches and six expanded themes — each with tuned light and dark mode surfaces, accents, and high-contrast ink.
+        </p>
+        <div class="palette-row">
+          <span class="palette-pill"><span class="palette-circle" style="background:#317E6B"></span>Mint</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#FB7185"></span>Rose</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#4ADE80"></span>Sage</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#FB923C"></span>Peach</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#818CF8"></span>Indigo</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#FBBF24"></span>Amber</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#2DD4BF"></span>Teal</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#C084FC"></span>Lavender</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#60A5FA"></span>Sky</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#FACC15"></span>Yellow</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#94A3B8"></span>Slate</span>
+          <span class="palette-pill"><span class="palette-circle" style="background:#F43F5E"></span>Sunset</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-links" style="margin-bottom: 3rem;">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Lean Bytes · Ticker (com.countdown.widget)</p>
+      <div class="footer-links">
         <a href="pp.html">Privacy Policy</a>
         <a href="tc.html">Terms of Service</a>
         <a href="mailto:leanbytes.in@gmail.com">Support</a>
       </div>
-      <p style="color: var(--text-dim); opacity: 0.5;">&copy; 2026 Lean Bytes. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
+    (() => {
+      const root = document.documentElement;
+      const dots = Array.from(document.querySelectorAll('.swatch-dot'));
+      const nameEl = document.getElementById('swatchName');
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          dots.forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
+          root.style.setProperty('--swatch-accent', dot.dataset.accent);
+          root.style.setProperty('--swatch-card-bg', dot.dataset.bg);
+          root.style.setProperty('--swatch-pill-bg', dot.dataset.pillBg);
+          root.style.setProperty('--swatch-pill-ink', dot.dataset.pillInk);
+          root.style.setProperty('--swatch-ring', dot.dataset.ring);
+          if (nameEl) nameEl.textContent = dot.dataset.name;
+        });
+      });
+    })();
   </script>
 </body>
 

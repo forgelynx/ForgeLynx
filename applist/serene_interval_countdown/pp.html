@@ -5,39 +5,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="serene_logo.png" type="image/png">
-    <title>Privacy Policy - Serene Interval Countdown</title>
+    <title>Privacy Policy - Ticker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
-
         :root {
-            --primary: #4D626C;
-            --accent: #00BFA5;
-            --bg-dark: #0A0F12;
-            --surface: #12181B;
-            --text-primary: #F2FAFF;
-            --text-secondary: #94A3B8;
-            --border: rgba(77, 98, 108, 0.2);
+            --bg-dark: #101C18;
+            --surface: #16241F;
+            --surface-container: #1B2B25;
+            --accent: #78D8BF;
+            --accent-strong: #A6E9D5;
+            --brand: #196757;
+            --text-primary: #E7F3EE;
+            --text-secondary: #ADC5BB;
+            --border: rgba(166, 233, 213, 0.14);
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-dark);
             color: var(--text-primary);
             line-height: 1.7;
             margin: 0;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 191, 165, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(77, 98, 108, 0.05) 0%, transparent 40%);
+            background-image:
+                radial-gradient(ellipse 60% 40% at 50% -5%, rgba(25, 103, 87, 0.35) 0%, transparent 65%),
+                radial-gradient(circle at 90% 80%, rgba(120, 216, 191, 0.06) 0%, transparent 45%);
         }
 
         .container {
             max-width: 800px;
-            margin: 60px auto;
+            margin: 48px auto;
             padding: 40px;
             background: var(--surface);
-            border-radius: 32px;
+            border-radius: 28px;
             border: 1px solid var(--border);
-            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
         }
 
         header {
@@ -50,51 +53,51 @@
             height: 80px;
             border-radius: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(120, 216, 191, 0.28);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
         }
 
         h1 {
-            font-size: 2.5rem;
-            font-weight: 900;
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
             margin: 0;
-            background: linear-gradient(135deg, var(--accent), #F2FAFF);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-primary);
         }
 
         h2 {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: var(--accent);
-            margin-top: 40px;
+            margin-top: 36px;
             border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
+            letter-spacing: -0.02em;
         }
 
         p, li {
             color: var(--text-secondary);
-            font-size: 1.05rem;
+            font-size: 1.02rem;
         }
 
         .highlight {
-            color: var(--accent);
+            color: var(--accent-strong);
             font-weight: 600;
         }
 
         .last-updated {
             font-size: 0.9rem;
             color: var(--text-secondary);
-            opacity: 0.5;
+            opacity: 0.7;
             margin-bottom: 30px;
         }
 
         footer {
             text-align: center;
-            margin-top: 60px;
+            margin-top: 48px;
             padding-bottom: 40px;
             font-size: 0.9rem;
             color: var(--text-secondary);
-            opacity: 0.6;
+            opacity: 0.72;
         }
 
         .back-link {
@@ -107,34 +110,41 @@
         }
 
         .back-link:hover {
-            transform: translateX(-5px);
+            transform: translateX(-4px);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 20px 16px;
+                padding: 28px 22px;
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <a href="serene_interval_countdown.html" class="back-link">← Back to App</a>
+        <a href="serene_interval_countdown.html" class="back-link">← Back to Ticker</a>
         <header>
-            <img src="serene_logo.png" alt="Serene Logo" class="logo-img">
+            <img src="serene_logo.png" alt="Ticker Logo" class="logo-img">
             <h1>Privacy Policy</h1>
             <p class="last-updated">Last Updated: April 15, 2026</p>
         </header>
 
         <section>
             <h2>Focus on Privacy</h2>
-            <p>Welcome to <span class="highlight">Serene Interval Countdown</span>. We believe privacy is the foundation of peace. This app is designed to respect your space and your data.</p>
+            <p>Welcome to <span class="highlight">Ticker</span> (<code>com.countdown.widget</code>). We believe privacy is the foundation of peace. This app is designed to respect your space and your data.</p>
         </section>
 
         <section>
             <h2>Data We Collect</h2>
-            <p>To provide authentication and account functionality, <span class="highlight">Serene Interval Countdown</span> collects the following personal information when you create an account:</p>
+            <p>To provide authentication and account functionality, <span class="highlight">Ticker</span> collects the following personal information when you create an account:</p>
             <ul>
                 <li><span class="highlight">Name:</span> Your display name, used to personalize your experience within the app.</li>
                 <li><span class="highlight">Email Address:</span> Used for account authentication, login, and essential account-related communications.</li>
                 <li><span class="highlight">Profile Photo:</span> A photo you provide during sign-up, used as your profile avatar within the app.</li>
             </ul>
-            <p>We do not collect or have access to your countdown history, interval labels, or usage patterns. All timer-related data remains entirely on your device.</p>
+            <p>We do not collect or have access to your countdown history, event labels, or usage patterns. All local timer and countdown data remains on your device unless you enable account sync features.</p>
         </section>
 
         <section>
@@ -149,12 +159,12 @@
 
         <section>
             <h2>Data Security</h2>
-            <p><span class="highlight" style="color: #FF7043;">Important:</span> Please be aware that your personal data (name, email, and profile photo) is <span class="highlight" style="color: #FF7043;">not encrypted in transit</span>. This means that information transmitted between your device and our servers may be vulnerable to interception. We recommend avoiding the use of sensitive or confidential information in your profile. We are actively working to implement encryption for data in transit in a future update.</p>
+            <p><span class="highlight" style="color: #FB923C;">Important:</span> Please be aware that your personal data (name, email, and profile photo) is <span class="highlight" style="color: #FB923C;">not encrypted in transit</span>. This means that information transmitted between your device and our servers may be vulnerable to interception. We recommend avoiding the use of sensitive or confidential information in your profile. We are actively working to implement encryption for data in transit in a future update.</p>
         </section>
 
         <section>
             <h2>Third Parties</h2>
-            <p><span class="highlight">We do not share, sell, rent, or trade your personal data with any third parties.</span> Your name, email, and profile photo are used exclusively within Serene Interval Countdown and are never disclosed to external services, advertisers, or partners.</p>
+            <p><span class="highlight">We do not share, sell, rent, or trade your personal data with any third parties.</span> Your name, email, and profile photo are used exclusively within Ticker and are never disclosed to external services, advertisers, or partners.</p>
         </section>
 
         <section>
@@ -172,9 +182,9 @@
             <h2>Permissions</h2>
             <p>The app requires the following permissions to function smoothly:</p>
             <ul>
-                <li><span class="highlight">Notifications:</span> Used to signal the end of a countdown or interval.</li>
-                <li><span class="highlight">Exact Alarms:</span> Necessary for precision timing, ensuring your intervals are accurate down to the millisecond.</li>
-                <li><span class="highlight">Background Service:</span> Allows the timer to continue running while you focus on other tasks or dim your screen.</li>
+                <li><span class="highlight">Notifications:</span> Used to deliver countdown reminders and event alerts.</li>
+                <li><span class="highlight">Exact Alarms:</span> Necessary for precision timing so reminders fire right on schedule.</li>
+                <li><span class="highlight">Receive Boot Completed:</span> Restores scheduled countdown reminders after your device restarts.</li>
                 <li><span class="highlight">Camera / Photo Library:</span> Used to capture or select a profile photo during account creation.</li>
             </ul>
         </section>
@@ -191,7 +201,7 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Lean Bytes. All rights reserved.</p>
+        <p>&copy; 2026 Lean Bytes · Ticker. All rights reserved.</p>
     </footer>
 </body>
 

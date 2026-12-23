@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catalog | Lean Bytes Ecosystem</title>
-  <meta name="description" content="Explore all 12+ Lean Bytes Android applications—from habit engines and finance trackers to rootless Shizuku performance monitors." />
+  <meta name="description" content="Explore all 12 Lean Bytes Android applications—from habit engines and widgets to rootless Shizuku performance monitors." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -371,7 +371,7 @@
   <div id="mobile-nav" class="mobile-nav-popover" popover="auto">
     <ul class="mobile-nav-list">
       <li><a href="../index.html">Overview <span class="lb-mono">00</span></a></li>
-      <li><a href="apps.html" aria-current="page">App Catalog <span class="lb-mono">14</span></a></li>
+      <li><a href="apps.html" aria-current="page">App Catalog <span class="lb-mono">12</span></a></li>
       <li><a href="portfolio.html">Technical Portfolio <span class="lb-mono">DOC</span></a></li>
       <li><a href="../about.html">About &amp; Contact <span class="lb-mono">MS</span></a></li>
     </ul>
@@ -401,7 +401,6 @@
         <div class="filter-bar" id="filterContainer" role="group" aria-label="Filter applications by category">
           <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="filter-chip" data-filter="gaming" aria-pressed="false">Gaming</button>
-          <button type="button" class="filter-chip" data-filter="finance" aria-pressed="false">Finance</button>
           <button type="button" class="filter-chip" data-filter="widgets" aria-pressed="false">Widgets</button>
           <button type="button" class="filter-chip" data-filter="habits" aria-pressed="false">Habits</button>
           <button type="button" class="filter-chip" data-filter="utilities" aria-pressed="false">Utilities</button>
@@ -409,35 +408,13 @@
       </div>
 
       <div class="catalog-meta-row">
-        <span id="visibleCount" class="lb-tabular" aria-live="polite">14 Applications Shown</span>
+        <span id="visibleCount" class="lb-tabular" aria-live="polite">12 Applications Shown</span>
         <span>Individual App Themes Preserved</span>
       </div>
     </section>
 
     <section aria-label="Application gallery">
       <div class="catalog-grid" id="appContainer">
-        <!-- CashTrack -->
-        <a href="cashtrack/cashtrack.html" class="app-card" data-categories="finance" data-package="com.bytes.cashtrack">
-          <article class="lb-panel lb-panel-interactive app-tile">
-            <div>
-              <div class="app-tile-top">
-                <div class="app-logo-box"><img src="cashtrack/logo.png" alt="CashTrack icon" /></div>
-                <span class="app-badge-pill app-badge-pill--new"><span class="lb-cat-dot dot-orange"></span>New · Finance</span>
-              </div>
-              <h2 class="app-title" style="margin-top: 1.15rem;">CashTrack</h2>
-              <p class="app-desc">AI-driven financial oversight leveraging the Spendr Framework for automated SMS synchronization.</p>
-              <div class="app-tags">
-                <span class="app-chip">Finance</span>
-                <span class="app-chip">SMS Sync</span>
-              </div>
-            </div>
-            <div class="app-tile-foot">
-              <span class="app-package-id">com.bytes.cashtrack</span>
-              <span class="app-tile-launch">Launch App ↗</span>
-            </div>
-          </article>
-        </a>
-
         <!-- Finny -->
         <a href="finny/index.html" class="app-card" data-categories="habits" data-package="bytes.habit.tracker">
           <article class="lb-panel lb-panel-interactive app-tile">
@@ -526,23 +503,23 @@
           </article>
         </a>
 
-        <!-- Serene Interval -->
-        <a href="serene_interval_countdown/serene_interval_countdown.html" class="app-card" data-categories="widgets,utilities">
+        <!-- Ticker -->
+        <a href="serene_interval_countdown/serene_interval_countdown.html" class="app-card" data-categories="widgets,utilities" data-package="com.countdown.widget">
           <article class="lb-panel lb-panel-interactive app-tile">
             <div>
               <div class="app-tile-top">
-                <div class="app-logo-box"><img src="serene_interval_countdown/serene_logo.png" alt="Serene Interval icon" /></div>
-                <span class="app-badge-pill"><span class="lb-cat-dot dot-purple"></span>Timer</span>
+                <div class="app-logo-box"><img src="serene_interval_countdown/serene_logo.png" alt="Ticker icon" /></div>
+                <span class="app-badge-pill"><span class="lb-cat-dot dot-emerald"></span>KMP · Widgets</span>
               </div>
-              <h2 class="app-title" style="margin-top: 1.15rem;">Serene Interval</h2>
-              <p class="app-desc">Tranquil interval tracking and countdown widgets with a focus on mental clarity.</p>
+              <h2 class="app-title" style="margin-top: 1.15rem;">Ticker</h2>
+              <p class="app-desc">Track birthdays, trips, and big days with live countdowns, customizable home screen widgets, and 12 color themes.</p>
               <div class="app-tags">
-                <span class="app-chip">Timer</span>
+                <span class="app-chip">Countdown</span>
                 <span class="app-chip">Widgets</span>
               </div>
             </div>
             <div class="app-tile-foot">
-              <span>App Page</span>
+              <span class="app-package-id">com.countdown.widget</span>
               <span class="app-tile-launch">Launch App ↗</span>
             </div>
           </article>
@@ -615,7 +592,7 @@
         </a>
 
         <!-- GPS Speedometer -->
-        <a href="speedometer/speedometer.html" class="app-card" data-categories="utilities" data-package="com.gps.velocity">
+        <a href="speedometer/speedometer.html" class="app-card" data-categories="utilities" data-package="com.gps.speedometerpro">
           <article class="lb-panel lb-panel-interactive app-tile">
             <div>
               <div class="app-tile-top">
@@ -630,29 +607,7 @@
               </div>
             </div>
             <div class="app-tile-foot">
-              <span class="app-package-id">com.gps.velocity</span>
-              <span class="app-tile-launch">Launch App ↗</span>
-            </div>
-          </article>
-        </a>
-
-        <!-- Expense Tracker -->
-        <a href="expense_tracker/expense_tracker.html" class="app-card" data-categories="finance" data-package="com.ai.expenses">
-          <article class="lb-panel lb-panel-interactive app-tile">
-            <div>
-              <div class="app-tile-top">
-                <div class="app-logo-box"><img src="expense_tracker/expense_tracker_app_logo.png" alt="Expense Tracker icon" /></div>
-                <span class="app-badge-pill"><span class="lb-cat-dot dot-orange"></span>Finance</span>
-              </div>
-              <h2 class="app-title" style="margin-top: 1.15rem;">Expense Tracker</h2>
-              <p class="app-desc">Sleek financial oversight to help you master your personal economy with ease.</p>
-              <div class="app-tags">
-                <span class="app-chip">Budget</span>
-                <span class="app-chip">Money</span>
-              </div>
-            </div>
-            <div class="app-tile-foot">
-              <span class="app-package-id">com.ai.expenses</span>
+              <span class="app-package-id">com.gps.speedometerpro</span>
               <span class="app-tile-launch">Launch App ↗</span>
             </div>
           </article>

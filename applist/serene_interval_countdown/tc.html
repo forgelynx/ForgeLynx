@@ -5,39 +5,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="serene_logo.png" type="image/png">
-    <title>Terms and Conditions - Serene Interval Countdown</title>
+    <title>Terms and Conditions - Ticker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
-
         :root {
-            --primary: #4D626C;
-            --accent: #00BFA5;
-            --bg-dark: #0A0F12;
-            --surface: #12181B;
-            --text-primary: #F2FAFF;
-            --text-secondary: #94A3B8;
-            --border: rgba(77, 98, 108, 0.2);
+            --bg-dark: #101C18;
+            --surface: #16241F;
+            --accent: #78D8BF;
+            --accent-strong: #A6E9D5;
+            --text-primary: #E7F3EE;
+            --text-secondary: #ADC5BB;
+            --border: rgba(166, 233, 213, 0.14);
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-dark);
             color: var(--text-primary);
             line-height: 1.7;
             margin: 0;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 191, 165, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(77, 98, 108, 0.05) 0%, transparent 40%);
+            background-image:
+                radial-gradient(ellipse 60% 40% at 50% -5%, rgba(25, 103, 87, 0.35) 0%, transparent 65%),
+                radial-gradient(circle at 90% 80%, rgba(120, 216, 191, 0.06) 0%, transparent 45%);
         }
 
         .container {
             max-width: 800px;
-            margin: 60px auto;
+            margin: 48px auto;
             padding: 40px;
             background: var(--surface);
-            border-radius: 32px;
+            border-radius: 28px;
             border: 1px solid var(--border);
-            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
         }
 
         header {
@@ -50,44 +51,44 @@
             height: 80px;
             border-radius: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(120, 216, 191, 0.28);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
         }
 
         h1 {
-            font-size: 2.5rem;
-            font-weight: 900;
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
             margin: 0;
-            background: linear-gradient(135deg, var(--accent), #F2FAFF);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-primary);
         }
 
         h2 {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: var(--accent);
-            margin-top: 40px;
+            margin-top: 36px;
             border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
+            letter-spacing: -0.02em;
         }
 
         p, li {
             color: var(--text-secondary);
-            font-size: 1.05rem;
+            font-size: 1.02rem;
         }
 
         .highlight {
-            color: var(--accent);
+            color: var(--accent-strong);
             font-weight: 600;
         }
 
         footer {
             text-align: center;
-            margin-top: 60px;
+            margin-top: 48px;
             padding-bottom: 40px;
             font-size: 0.9rem;
             color: var(--text-secondary);
-            opacity: 0.6;
+            opacity: 0.72;
         }
 
         .back-link {
@@ -100,23 +101,30 @@
         }
 
         .back-link:hover {
-            transform: translateX(-5px);
+            transform: translateX(-4px);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 20px 16px;
+                padding: 28px 22px;
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <a href="serene_interval_countdown.html" class="back-link">← Back to App</a>
+        <a href="serene_interval_countdown.html" class="back-link">← Back to Ticker</a>
         <header>
-            <img src="serene_logo.png" alt="Serene Logo" class="logo-img">
+            <img src="serene_logo.png" alt="Ticker Logo" class="logo-img">
             <h1>Terms of Service</h1>
-            <p style="opacity: 0.5; font-size: 0.9rem;">Last Updated: April 15, 2026</p>
+            <p style="opacity: 0.7; font-size: 0.9rem;">Last Updated: April 15, 2026</p>
         </header>
 
         <section>
             <h2>1. Acceptance of Terms</h2>
-            <p>By downloading or using <span class="highlight">Serene Interval Countdown</span>, you agree to be bound by these terms. If you do not agree, please do not use the application.</p>
+            <p>By downloading or using <span class="highlight">Ticker</span> (<code>com.countdown.widget</code>), you agree to be bound by these terms. If you do not agree, please do not use the application.</p>
         </section>
 
         <section>
@@ -138,7 +146,7 @@
 
         <section>
             <h2>4. Data Security Disclosure</h2>
-            <p><span class="highlight" style="color: #FF7043;">Important:</span> Your personal data (name, email, and profile photo) is currently <span class="highlight" style="color: #FF7043;">not encrypted in transit</span>. This means data transmitted between your device and our servers could potentially be intercepted by third parties. By using the app, you acknowledge and accept this risk. We are working to implement transit encryption in a future update.</p>
+            <p><span class="highlight" style="color: #FB923C;">Important:</span> Your personal data (name, email, and profile photo) is currently <span class="highlight" style="color: #FB923C;">not encrypted in transit</span>. This means data transmitted between your device and our servers could potentially be intercepted by third parties. By using the app, you acknowledge and accept this risk. We are working to implement transit encryption in a future update.</p>
         </section>
 
         <section>
@@ -153,12 +161,12 @@
 
         <section>
             <h2>7. Limitation of Liability</h2>
-            <p><span class="highlight">Serene Interval Countdown</span> is provided "as is" without any warranties. While we strive for extreme precision, we are not liable for any missed intervals, data loss, unauthorized access to unencrypted data in transit, or consequences resulting from the use or inability to use the app.</p>
+            <p><span class="highlight">Ticker</span> is provided "as is" without any warranties. While we strive for extreme precision, we are not liable for any missed reminders, data loss, unauthorized access to unencrypted data in transit, or consequences resulting from the use or inability to use the app.</p>
         </section>
 
         <section>
             <h2>8. Intellectual Property</h2>
-            <p>All design assets, code, and trade names (including "Serene Interval Countdown" and the hourglass logo) are the intellectual property of Lean Bytes.</p>
+            <p>All design assets, code, and trade names (including "Ticker" and the Ticker logo) are the intellectual property of Lean Bytes.</p>
         </section>
 
         <section>
@@ -178,7 +186,7 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Lean Bytes. All rights reserved.</p>
+        <p>&copy; 2026 Lean Bytes · Ticker. All rights reserved.</p>
     </footer>
 </body>
 
