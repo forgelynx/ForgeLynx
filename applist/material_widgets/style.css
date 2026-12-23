@@ -1,0 +1,33 @@
+:root{color-scheme:light;--paper:#faf8ff;--ink:#291f40;--plum:#55349f;--rule:#d9d2e7}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:1.075rem/1.65 system-ui,sans-serif;margin:0}
+a{color:var(--plum);text-underline-offset:.21em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #ce4b19;outline-offset:4px}
+nav,footer,.wrap{width:min(1160px,91%);margin:auto}
+nav,footer,.links,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.4rem}
+nav,footer{justify-content:space-between;padding:1.3rem 0;font-size:.96rem}
+nav{border-bottom:1px solid var(--rule)}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.brand{gap:.7rem;font-weight:740;letter-spacing:-.04em;font-size:1.12rem;text-decoration:none;color:var(--ink)}
+.brand img{border-radius:12px}
+[aria-current]{text-decoration:none;color:var(--ink);font-weight:700}
+footer{border-top:1px solid var(--rule);margin-top:4rem;padding-bottom:2.5rem}
+article{width:min(750px,90%);margin:4rem auto}
+h1,h2{line-height:1.1;letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.8rem);margin:.6rem 0 1.6rem}
+h2{font-size:clamp(1.5rem,3vw,2rem);margin:2.2rem 0 .65rem}
+p{margin:.65em 0 1em}
+.kicker{color:var(--plum);font-size:.94rem;font-weight:690}
+.intro{font-size:1.24rem;line-height:1.55}
+.hero{margin:clamp(2.5rem,6vw,6rem) 0;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:5%}
+.hero img{width:100%;height:auto}
+.hero h1{font-size:clamp(3rem,7.5vw,6.8rem);line-height:.96;letter-spacing:-.075em;margin:.9rem 0 1.45rem}
+.hero p{max-width:31em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:2rem 0;border-block:1px solid var(--rule)}
+.steps h2{margin-top:.6rem;font-size:1.55rem}
+.steps p{margin:0;font-size:1.02rem}
+.steps b{color:var(--plum);font-variant-numeric:tabular-nums}
+.support{max-width:46rem}
+@media(max-width:780px){.hero,.steps{grid-template-columns:1fr;gap:1.55rem}.hero img{max-width:490px;justify-self:center}.hero h1{font-size:clamp(3.4rem,13vw,5.75rem)}article{margin-top:2rem}.links{gap:.2rem 1rem}footer{margin-top:2.5rem}nav{padding:.75rem 0}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#1b1529;--ink:#fff8ef;--plum:#d4bfff;--rule:#4d405f}}
